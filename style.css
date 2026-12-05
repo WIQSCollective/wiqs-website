@@ -24,7 +24,7 @@ body {
   font-family: Verdana, 'Inter', sans-serif;
   background-color: var(--bg-offwhite);
   color: var(--text-dark);
-  line-height: 1.7;
+  line-height: 1.75;
   font-size: 16px;
   overflow-x: hidden;
 }
@@ -34,15 +34,27 @@ h1, h2, .baskerville {
   font-family: 'Libre Baskerville', Baskerville, Georgia, serif;
   color: var(--burgundy);
   font-weight: 400;
-  line-height: 1.3;
+  line-height: 1.28;
 }
 
 h3, .subheading {
   font-family: 'Archivo', 'Inter', sans-serif;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   font-weight: 600;
   color: var(--forest-green);
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Sticky Navigation Bar */
@@ -50,11 +62,11 @@ header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--cream);
-  padding: 10px 40px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(216, 200, 179, 0.7);
+  padding: 12px 40px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
 }
 
 .nav-container {
@@ -79,7 +91,7 @@ header {
 nav ul {
   list-style: none;
   display: flex;
-  gap: 24px;
+  gap: 26px;
   align-items: center;
 }
 
@@ -87,18 +99,36 @@ nav a {
   text-decoration: none;
   color: var(--burgundy);
   font-family: 'Archivo', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   font-weight: 600;
+  position: relative;
+  padding-bottom: 4px;
   transition: color 0.3s ease;
+}
+
+nav a:not(.btn)::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--forest-green);
+  transition: width 0.3s ease;
+}
+
+nav a:not(.btn):hover::after,
+nav a:not(.btn).active::after {
+  width: 100%;
 }
 
 nav a:hover, nav a.active {
   color: var(--forest-green);
 }
 
-/* Dropdown Menu for Courses */
+/* Dropdown Menu */
 .dropdown {
   position: relative;
 }
@@ -110,10 +140,10 @@ nav a:hover, nav a.active {
   left: 0;
   background: var(--white);
   border: 1px solid var(--cream);
-  border-radius: 8px;
-  min-width: 300px;
-  padding: 10px 0;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  min-width: 310px;
+  padding: 12px 0;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09);
   z-index: 1001;
 }
 
@@ -123,11 +153,15 @@ nav a:hover, nav a.active {
 
 .dropdown-menu li a {
   display: block;
-  padding: 10px 20px;
+  padding: 11px 22px;
   text-transform: none;
   letter-spacing: normal;
   font-size: 0.9rem;
   font-weight: 500;
+}
+
+.dropdown-menu li a::after {
+  display: none !important;
 }
 
 .dropdown-menu li a:hover {
@@ -137,9 +171,9 @@ nav a:hover, nav a.active {
 /* STICKY BANNER ARCHITECTURE */
 .sticky-banner {
   position: sticky;
-  top: 96px;
-  height: 60vh;
-  min-height: 400px;
+  top: 100px;
+  height: 62vh;
+  min-height: 420px;
   width: 100%;
   background-size: cover;
   background-position: center;
@@ -154,7 +188,7 @@ nav a:hover, nav a.active {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(31, 75, 60, 0.45), rgba(97, 27, 42, 0.58));
+  background: linear-gradient(to bottom, rgba(31, 75, 60, 0.42), rgba(97, 27, 42, 0.58));
 }
 
 .banner-content {
@@ -167,16 +201,16 @@ nav a:hover, nav a.active {
 
 .banner-content h1 {
   color: var(--white);
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  margin-bottom: 16px;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  margin-bottom: 18px;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.3);
 }
 
 .banner-content p {
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   color: var(--bg-offwhite);
   max-width: 700px;
-  margin: 0 auto 28px auto;
+  margin: 0 auto 30px auto;
 }
 
 /* SCROLLING CONTENT CURTAIN */
@@ -184,10 +218,10 @@ nav a:hover, nav a.active {
   position: relative;
   z-index: 2;
   background-color: var(--bg-offwhite);
-  border-top-left-radius: 24px;
-  border-top-right-radius: 24px;
-  box-shadow: 0 -12px 35px rgba(0, 0, 0, 0.08);
-  padding: 75px 24px;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.1);
+  padding: 80px 24px;
 }
 
 .container {
@@ -196,19 +230,26 @@ nav a:hover, nav a.active {
 }
 
 .section {
-  margin-bottom: 75px;
+  margin-bottom: 85px;
 }
 
 .section-header {
   text-align: center;
   max-width: 780px;
-  margin: 0 auto 45px auto;
+  margin: 0 auto 48px auto;
 }
 
 .section-header h2 {
-  font-size: 2.1rem;
+  font-size: 2.15rem;
   margin-top: 8px;
   margin-bottom: 16px;
+}
+
+.divider-accent {
+  width: 56px;
+  height: 2px;
+  background-color: var(--cream);
+  margin: 18px auto 22px auto;
 }
 
 /* Grids & Cards */
@@ -221,43 +262,57 @@ nav a:hover, nav a.active {
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
+  gap: 26px;
 }
 
 .card {
   background: var(--white);
-  border: 1px solid rgba(216, 200, 179, 0.65);
-  border-radius: 12px;
-  padding: 36px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(216, 200, 179, 0.7);
+  border-radius: 14px;
+  padding: 38px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 28px rgba(97, 27, 42, 0.07);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(97, 27, 42, 0.08);
+  border-color: var(--cream);
 }
 
 .card h3 {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   margin-bottom: 8px;
 }
 
 .card h4 {
   font-family: 'Libre Baskerville', serif;
-  font-size: 1.35rem;
+  font-size: 1.38rem;
   color: var(--burgundy);
   margin-bottom: 14px;
   font-weight: 400;
 }
 
-/* Director Cards (Preserving your existing portrait layout) */
+.stat-card {
+  text-align: center;
+  border-top: 4px solid var(--burgundy);
+}
+
+.stat-number {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 2.8rem;
+  color: var(--burgundy);
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+
+/* Director Cards */
 .director-img {
   width: 100%;
   height: 380px;
   object-fit: cover;
   object-position: center top;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-bottom: 24px;
 }
 
@@ -278,33 +333,41 @@ nav a:hover, nav a.active {
 /* Buttons */
 .btn {
   display: inline-block;
-  padding: 14px 28px;
+  padding: 14px 30px;
   border-radius: 6px;
   font-family: 'Archivo', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
 }
 
 .btn-primary {
   background-color: var(--burgundy);
   color: var(--white);
+  box-shadow: 0 4px 14px rgba(97, 27, 42, 0.22);
 }
 
 .btn-primary:hover {
   background-color: #4a131f;
+  box-shadow: 0 8px 20px rgba(97, 27, 42, 0.32);
 }
 
 .btn-secondary {
   background-color: var(--forest-green);
   color: var(--white);
+  box-shadow: 0 4px 14px rgba(31, 75, 60, 0.2);
 }
 
 .btn-secondary:hover {
   background-color: #16362b;
+  box-shadow: 0 8px 20px rgba(31, 75, 60, 0.3);
 }
 
 /* Compliance Callout */
@@ -312,9 +375,9 @@ nav a:hover, nav a.active {
   background-color: var(--white);
   border-left: 5px solid var(--forest-green);
   padding: 26px 32px;
-  border-radius: 8px;
+  border-radius: 10px;
   margin: 32px 0;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
 }
 
 /* Chips & Lists */
@@ -333,6 +396,12 @@ nav a:hover, nav a.active {
   font-size: 0.9rem;
   color: var(--burgundy);
   border: 1px solid var(--cream);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.chip:hover {
+  background-color: var(--burgundy);
+  color: var(--white);
 }
 
 .check-list {
@@ -357,10 +426,15 @@ nav a:hover, nav a.active {
 .timeline-item {
   background: var(--white);
   border-left: 4px solid var(--burgundy);
-  padding: 24px 30px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+  padding: 26px 32px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease;
+}
+
+.timeline-item:hover {
+  transform: translateX(6px);
 }
 
 .timeline-year {
@@ -380,11 +454,11 @@ nav a:hover, nav a.active {
 .form-container {
   background: var(--white);
   border: 1px solid var(--cream);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 24px;
   max-width: 780px;
   margin: 0 auto;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
 }
 
 /* Footer */
@@ -393,7 +467,7 @@ footer {
   z-index: 2;
   background-color: var(--forest-green);
   color: var(--bg-offwhite);
-  padding: 60px 24px 40px 24px;
+  padding: 64px 24px 40px 24px;
 }
 
 .footer-grid {
@@ -402,41 +476,4 @@ footer {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 40px;
-  border-bottom: 1px solid rgba(216, 200, 179, 0.25);
-  padding-bottom: 40px;
-}
-
-.footer-logo {
-  height: 64px;
-  margin-bottom: 14px;
-}
-
-.footer-title {
-  font-family: 'Libre Baskerville', serif;
-  font-size: 1.15rem;
-  color: var(--white);
-  margin-bottom: 10px;
-}
-
-.footer-label {
-  font-family: 'Archivo', sans-serif;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--cream);
-  margin-bottom: 6px;
-}
-
-.footer-bottom {
-  max-width: 1120px;
-  margin: 24px auto 0 auto;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--cream);
-}
-
-@media (max-width: 768px) {
-  header { padding: 12px 20px; }
-  nav ul { gap: 14px; flex-wrap: wrap; margin-top: 10px; }
-  .sticky-banner { top: 110px; height: 48vh; }
-}
+  border-bottom: 1px solid rgba(216, 20
