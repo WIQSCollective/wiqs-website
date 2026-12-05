@@ -14,9 +14,77 @@
       if (d.head) d.head.appendChild(s);
     })(document, window, 'BrevoConversations');
   </script>
+  <style>
+    .unit-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 28px 0;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--cream);
+    }
+    .unit-table th {
+      background-color: var(--burgundy);
+      color: #fff;
+      text-align: left;
+      padding: 12px 16px;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .unit-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #EAEAEA;
+      font-size: 0.94rem;
+    }
+    .unit-code {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      color: var(--forest-green);
+      white-space: nowrap;
+    }
+    .module-header {
+      background-color: var(--bg-offwhite);
+      border-left: 4px solid var(--burgundy);
+      padding: 14px 20px;
+      margin-top: 28px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .module-header h3 {
+      margin: 0;
+      color: var(--burgundy);
+      font-size: 0.95rem;
+    }
+    .module-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--forest-green);
+    }
+    .badge-owner {
+      display: inline-block;
+      background-color: var(--forest-green);
+      color: #fff;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+  </style>
 </head>
 <body>
 
+  <!-- NAVIGATION -->
   <header>
     <div class="nav-container">
       <a href="index.html"><img src="images/wiqs-black.png" class="logoimg" alt="WIQS Collective Logo"></a>
@@ -39,104 +107,153 @@
     </div>
   </header>
 
+  <!-- STICKY HERO BANNER -->
   <section class="sticky-banner" style="background-image: url('images/lake-meets-land.jpg');">
     <div class="banner-content">
-      <p class="subheading" style="color: #D8C8B3; margin-bottom: 12px;">Qualification Code: 11407NAT</p>
+      <p class="subheading" style="color: #D8C8B3; margin-bottom: 12px;">Qualification Owner: WIQS Collective • Code: 11407NAT</p>
       <h1>11407NAT Certificate IV in Weight Management</h1>
-      <p>Nationally recognised vocational training in holistic lifestyle support, behaviour change coaching, and preventative health education.</p>
+      <p>Learn to guide adult clients toward lasting change through nutrition education, movement, mindset, and behaviour change—delivered safely within your Scope of Practice.</p>
+      <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <a href="enquire.html" class="btn btn-primary">Enquire Now</a>
+        <a href="https://training.gov.au/training/details/11407NAT/summary" target="_blank" rel="noopener" class="btn btn-secondary">View on training.gov.au ↗</a>
+      </div>
     </div>
   </section>
 
+  <!-- SCROLLING CONTENT -->
   <main class="scrolling-content">
     <div class="container">
 
-      <!-- Qualification Summary Header -->
+      <!-- Course Ownership & Accreditation Overview -->
       <section class="section">
         <div class="card">
+          <span class="badge-owner">Course Owner &amp; IP Custodian: WIQS Collective</span>
           <div class="grid-2" style="margin-bottom: 24px;">
             <div>
-              <h3>Qualification Code</h3>
-              <p style="font-size: 1.2rem; font-weight: 700; color: var(--burgundy);">11407NAT</p>
+              <h3>Qualification Code &amp; Accreditation</h3>
+              <p style="font-size: 1.15rem; font-weight: 700; color: var(--burgundy); margin-top: 4px;">11407NAT Certificate IV in Weight Management</p>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">Accredited 3 June 2025 to 2 June 2030 • <a href="https://training.gov.au/training/details/11407NAT/summary" target="_blank" rel="noopener" style="color: var(--forest-green); font-weight: 600;">Official National Register (training.gov.au) ↗</a></p>
             </div>
             <div>
-              <h3>Full Qualification Title</h3>
-              <p style="font-size: 1.2rem; font-weight: 700; color: var(--burgundy);">Certificate IV in Weight Management</p>
+              <h3>Course at a Glance</h3>
+              <p style="font-size: 0.95rem; margin-top: 4px;"><strong>Duration:</strong> 6 months (26 weeks) Full-Time or 12 months Self-Paced</p>
+              <p style="font-size: 0.95rem;"><strong>Structure:</strong> 12 Units (9 Core Units + 3-Unit Business Stream)</p>
+              <p style="font-size: 0.95rem;"><strong>Study Mode:</strong> Online via accessIQ with live virtual workshops and practice labs</p>
             </div>
           </div>
 
-          <h3>Overview</h3>
-          <p style="margin-top: 8px; margin-bottom: 24px;">The 11407NAT Certificate IV in Weight Management prepares adult learners to work effectively as wellness and lifestyle support practitioners. Grounded in contemporary behaviour change science, health literacy, and ethical practice, this qualification equips graduates to support adult clients in adopting sustainable lifestyle habits while working safely within a clearly defined Scope of Practice and referring to medical and allied health professionals where required.</p>
+          <h3>More Than Diet Advice: A Whole-Person Approach</h3>
+          <p style="margin-top: 8px; margin-bottom: 24px;">The Wellness Industry Quality &amp; Standards Collective (WIQS) is the owner of the 11407NAT Certificate IV in Weight Management, holding the intellectual property in the qualification and its learning materials to keep content current and evidence-based. Training and assessment are delivered by our preferred Registered Training Organisation, <strong>The Benchmarque Group Pty Ltd (RTO 21824)</strong>.</p>
 
           <div class="grid-2">
             <div>
-              <h3>Suitable Learners</h3>
+              <h3>What You Will Be Able to Do</h3>
               <ul class="check-list" style="margin-top: 12px;">
-                <li>Aspiring weight management and wellness practitioners</li>
-                <li>Fitness, health coaching, and community health professionals</li>
-                <li>Allied health assistants and preventative health educators</li>
-                <li>Professionals seeking a nationally recognised pathway into wellness support</li>
+                <li>Consult with adult clients and assess lifestyle, goals, and readiness to change</li>
+                <li>Create personalised meal, movement, and mindset plans within scope</li>
+                <li>Counter misinformation with clear, evidence-informed education</li>
+                <li>Support clients over time and guide them through setbacks</li>
+                <li>Facilitate client-led group weight management clinics</li>
+                <li>Recognise clinical red flags and build a medical/allied health referral network</li>
               </ul>
             </div>
             <div>
-              <h3>Career Pathways &amp; Graduate Outcomes</h3>
+              <h3>Who This Course Is For</h3>
               <ul class="check-list" style="margin-top: 12px;">
-                <li>Weight Management Practitioner (non-clinical lifestyle support)</li>
-                <li>Wellness &amp; Behaviour Change Coach</li>
-                <li>Lifestyle Education Facilitator</li>
-                <li>Pathway into the 11133NAT Diploma of Weight Management</li>
+                <li>Medical professionals (such as GPs and nurses) adding structured lifestyle support</li>
+                <li>Fitness professionals adding accredited meal planning and mindset coaching skills</li>
+                <li>Allied health and community workers extending their preventative support role</li>
+                <li>Career changers entering a people-focused wellness profession</li>
+                <li>Existing weight management practitioners seeking national recognition</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Units of Competency -->
+      <!-- 3-Module Unit Structure & Two Business Streams -->
       <section class="section">
         <div class="card">
-          <span class="subheading">Course Structure</span>
-          <h2 style="margin: 8px 0 16px 0;">Units of Competency</h2>
-          <p style="margin-bottom: 20px;">The 11407NAT Certificate IV in Weight Management comprises core and elective units covering client screening, Scope of Practice compliance, behaviour change facilitation, nutrition and physical activity literacy, sleep and stress management support, and multidisciplinary referral protocols. Full unit listings and training plans are provided upon enquiry with our Training and Assessment Delivery Partner.</p>
-          <a href="scope-of-practice.html" style="color: var(--forest-green); font-weight: 700; text-decoration: none;">Review Practitioner Scope of Practice ➔</a>
-        </div>
-      </section>
+          <span class="subheading">Curriculum Architecture</span>
+          <h2 style="margin: 8px 0 12px 0;">What You Will Study: 12 Units in Three Modules</h2>
+          <p style="margin-bottom: 20px;">Students complete all nine core units across Modules 1 and 2, followed by one three-unit business stream in Module 3. Indicative weeks reflect the 26-week full-time schedule, with structured learning hours shown for each unit.</p>
 
-      <!-- Compliance Statement & CTA -->
-      <section class="section">
-        <div class="compliance-box">
-          <h3>Compliance Statement</h3>
-          <p style="margin-top: 8px;"><strong>Qualification Owner:</strong> Wellness Industry Quality &amp; Standards Collective</p>
-          <p style="margin-top: 4px;"><strong>Training and Assessment Delivery Partner:</strong> The Benchmarque Group Pty Ltd RTO 21824</p>
-        </div>
+          <!-- MODULE 1 -->
+          <div class="module-header">
+            <h3>Module 1 • Build Your Practice Toolkit</h3>
+            <span class="module-meta">Weeks 1–11 • 325 Structured Hours</span>
+          </div>
+          <table class="unit-table">
+            <thead>
+              <tr>
+                <th>Unit Code</th>
+                <th>Unit Title</th>
+                <th>Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="unit-code">NAT11407001</td>
+                <td>Apply effective practices in weight management to guide client outcomes</td>
+                <td>45 hrs</td>
+              </tr>
+              <tr>
+                <td class="unit-code">NAT11407002</td>
+                <td>Develop mindset and behaviour change strategies to empower clients in weight management</td>
+                <td>80 hrs</td>
+              </tr>
+              <tr>
+                <td class="unit-code">NAT11407003</td>
+                <td>Design foundational movement resources to support clients’ weight management goals</td>
+                <td>65 hrs</td>
+              </tr>
+              <tr>
+                <td class="unit-code">NAT11407004</td>
+                <td>Create nutrition and meal planning tools to support clients in weight management</td>
+                <td>60 hrs</td>
+              </tr>
+              <tr>
+                <td class="unit-code">NAT11407005</td>
+                <td>Produce educational resources on gut, hormones, sleep, and supplements in weight management</td>
+                <td>75 hrs</td>
+              </tr>
+            </tbody>
+          </table>
 
-        <div style="text-align: center; margin-top: 36px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-          <a href="enquire.html" class="btn btn-primary">Application for Enrolment</a>
-          <a href="enquire.html" class="btn btn-secondary">Enquire About This Qualification</a>
-        </div>
-      </section>
+          <div class="compliance-box" style="margin: 16px 0 28px 0;">
+            <h3>Early Exit Option: Weight Management Program Assistant Skillset</h3>
+            <p style="margin-top: 6px;">Completing the five Module 1 units awards a Statement of Attainment, providing an entry-level pathway to work as a <strong>Weight Management Program Assistant</strong> under the guidance of a qualified practitioner.</p>
+          </div>
 
-    </div>
-  </main>
-
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <img src="images/wiqs-white.png" class="footer-logo" alt="WIQS Collective Logo">
-        <div class="footer-title">Wellness Industry Quality &amp; Standards Collective</div>
-        <p style="font-size: 0.9rem; color: #D8C8B3;">Custodian of Australia's Nationally Recognised Weight Management Qualifications</p>
-      </div>
-      <div>
-        <div class="footer-label">Qualification Owner</div>
-        <p>Wellness Industry Quality &amp; Standards Collective</p>
-      </div>
-      <div>
-        <div class="footer-label">Training &amp; Assessment Delivery Partner</div>
-        <p>The Benchmarque Group Pty Ltd<br>Registered Training Organisation (RTO 21824)</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      © 2026 Wellness Industry Quality &amp; Standards Collective. All rights reserved.
-    </div>
-  </footer>
-
-</body>
-</html>
+          <!-- MODULE 2 -->
+          <div class="module-header">
+            <h3>Module 2 • Work With Clients</h3>
+            <span class="module-meta">Weeks 12–21 • 290 Structured Hours</span>
+          </div>
+          <table class="unit-table">
+            <thead>
+              <tr>
+                <th>Unit Code</th>
+                <th>Unit Title</th>
+                <th>Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="unit-code">NAT11407006</td>
+                <td>Conduct initial weight management consultations with clients</td>
+                <td>85 hrs</td>
+              </tr>
+              <tr>
+                <td class="unit-code">NAT11407007</td>
+                <td>Support clients to develop mindset, movement, and meal plans for weight management</td>
+                <td>85 hrs</td>
+              </tr>
+              <tr>
+                <td class="unit-code">NAT11407008</td>
+                <td>Provide ongoing weight management support in collaboration with clients</td>
+                <td>60 hrs</td>
+              </tr>
+              <tr>
+                <td class="unit-code">NAT11407009</td>
+                <td>Facilitate client-led group weight management clinics
