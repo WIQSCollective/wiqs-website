@@ -14,13 +14,63 @@
       if (d.head) d.head.appendChild(s);
     })(document, window, 'BrevoConversations');
   </script>
+  <style>
+    /* Transparent Navigation overlaying the top of the Rivers Systems banner */
+    .hero-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: transparent;
+      backdrop-filter: none;
+      border-bottom: 1px solid rgba(216, 200, 179, 0.35);
+      box-shadow: none;
+    }
+    .hero-header nav a {
+      color: #FFFFFF;
+    }
+    .hero-header nav a:not(.btn)::after {
+      background-color: #D8C8B3;
+    }
+    .hero-header nav a:hover,
+    .hero-header nav a.active {
+      color: #D8C8B3;
+    }
+    .hero-header .dropdown-menu li a {
+      color: #611B2A;
+    }
+    .hero-header .dropdown-menu li a:hover {
+      color: #1F4B3C;
+    }
+    .home-sticky-banner {
+      top: 0;
+      height: 80vh;
+      min-height: 550px;
+      padding-top: 90px;
+    }
+    .qual-badge {
+      display: inline-block;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest-green);
+      background: var(--bg-offwhite);
+      border: 1px solid var(--cream);
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- NAVIGATION -->
-  <header>
+  <!-- OVERLAY NAVIGATION ON TOP OF BANNER -->
+  <header class="hero-header">
     <div class="nav-container">
-      <a href="index.html"><img src="images/wiqs-black.png" class="logoimg" alt="WIQS Collective Logo"></a>
+      <a href="index.html"><img src="images/wiqs-white.png" class="logoimg" alt="WIQS Collective Logo"></a>
       <nav>
         <ul>
           <li><a href="index.html" class="active">Home</a></li>
@@ -40,13 +90,16 @@
     </div>
   </header>
 
-  <!-- STICKY HERO BANNER -->
-  <section class="sticky-banner" style="background-image: url('images/rivers-systems.jpg');">
+  <!-- STICKY RIVERS SYSTEMS HERO BANNER -->
+  <section class="sticky-banner home-sticky-banner" style="background-image: url('images/rivers-systems.jpg');">
     <div class="banner-content">
-      <p class="subheading" style="color: #D8C8B3; margin-bottom: 12px;">Wellness Industry Quality &amp; Standards Collective</p>
+      <p class="subheading" style="color: #D8C8B3; margin-bottom: 14px;">Wellness Industry Quality &amp; Standards Collective</p>
       <h1>Excellence in Wellness.<br>Quality in Education.<br>Standards That Matter.</h1>
       <p>Supporting workforce capability, professional standards and nationally recognised wellness education across Australia.</p>
-      <a href="enquire.html" class="btn btn-primary">Enquire Now</a>
+      <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <a href="enquire.html" class="btn btn-primary">Enquire Now</a>
+        <a href="courses.html" class="btn btn-secondary">Explore Qualifications</a>
+      </div>
     </div>
   </section>
 
@@ -55,14 +108,15 @@
     <div class="container">
 
       <!-- Mission Introduction -->
-      <section class="section section-header">
+      <section class="section section-header reveal">
         <span class="subheading">Qualification Owner &amp; Standards Advocate</span>
         <h2>Advancing Wellness Through Education &amp; Standards</h2>
+        <div class="divider-accent"></div>
         <p>WIQS Collective exists to advance wellness through education, workforce capability, professional standards and industry collaboration. We work alongside Registered Training Organisations, industry bodies, professional associations and health practitioners to strengthen wellness-focused practice, support practitioner competency and promote positive health outcomes throughout Australia.</p>
       </section>
 
       <!-- Nationally Recognised Qualifications -->
-      <section class="section">
+      <section class="section reveal">
         <div class="section-header">
           <span class="subheading">Nationally Recognised Qualifications</span>
           <h2>Accredited Education Pathways</h2>
@@ -70,49 +124,56 @@
 
         <div class="grid-2">
           <div class="card">
-            <h3>11407NAT</h3>
+            <span class="qual-badge">11407NAT • AQF Level 4</span>
             <h4>Certificate IV in Weight Management</h4>
-            <p style="margin-bottom: 20px;">Foundational nationally recognised training in adult wellness support, behaviour change coaching, and preventative health education.</p>
-            <a href="cert-iv.html" class="btn btn-secondary">Explore Qualification</a>
+            <p style="margin-bottom: 22px;">Foundational nationally recognised training in adult wellness support, behaviour change coaching, meal and movement planning, and preventative health education.</p>
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+              <a href="cert-iv.html" class="btn btn-secondary">Explore Qualification</a>
+              <a href="https://training.gov.au/training/details/11407NAT/summary" target="_blank" rel="noopener" style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; text-decoration: none;">training.gov.au ↗</a>
+            </div>
           </div>
+
           <div class="card">
-            <h3>11133NAT</h3>
+            <span class="qual-badge">11133NAT • AQF Level 5</span>
             <h4>Diploma of Weight Management</h4>
-            <p style="margin-bottom: 20px;">Advanced practitioner capability, complex lifestyle program strategy, and collaborative multidisciplinary care.</p>
-            <a href="diploma.html" class="btn btn-secondary">Explore Qualification</a>
+            <p style="margin-bottom: 22px;">Advanced practitioner capability, complex lifestyle strategy, specialist client support, and collaborative multidisciplinary healthcare coordination.</p>
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+              <a href="diploma.html" class="btn btn-secondary">Explore Qualification</a>
+              <a href="https://training.gov.au/training/details/11133NAT/summary" target="_blank" rel="noopener" style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; text-decoration: none;">training.gov.au ↗</a>
+            </div>
           </div>
         </div>
 
-        <!-- Training Delivery Partner Callout -->
+        <!-- Training Delivery Notice (ASQA Pre-TPA Compliant) -->
         <div class="compliance-box">
-          <h3>Training Delivery Partner</h3>
-          <p style="margin-top: 8px;">WIQS Collective owns and manages Australia's nationally recognised weight management qualifications. Training and assessment for these qualifications are delivered exclusively by <strong>The Benchmarque Group Pty Ltd Registered Training Organisation (RTO 21824)</strong>.</p>
+          <h3>Training &amp; Assessment Delivery</h3>
+          <p style="margin-top: 8px;">WIQS Collective owns and manages Australia's nationally recognised weight management qualifications. Training and assessment for these qualifications are delivered by <strong>The Benchmarque Group Pty Ltd Registered Training Organisation (RTO 21824)</strong>.</p>
         </div>
       </section>
 
       <!-- Industry Impact -->
-      <section class="section">
-        <div class="grid-3" style="text-align: center;">
-          <div class="card">
-            <h2 style="font-size: 2.6rem; margin-bottom: 8px;">387+</h2>
+      <section class="section reveal">
+        <div class="grid-3">
+          <div class="card stat-card">
+            <div class="stat-number counter" data-target="387">387+</div>
             <h3>Graduates</h3>
           </div>
-          <div class="card">
-            <h2 style="font-size: 2.6rem; margin-bottom: 8px;">40+</h2>
+          <div class="card stat-card">
+            <div class="stat-number counter" data-target="40">40+</div>
             <h3>Years Combined Experience</h3>
           </div>
-          <div class="card">
-            <h2 style="font-size: 2.6rem; margin-bottom: 8px;">National</h2>
+          <div class="card stat-card">
+            <div class="stat-number">National</div>
             <h3>Wellness Industry Collaboration</h3>
           </div>
         </div>
       </section>
 
-      <!-- Why Wellness Leaders Partner With WIQS -->
-      <section class="section">
+      <!-- Why Wellness Leaders Engage With WIQS -->
+      <section class="section reveal">
         <div class="section-header">
-          <span class="subheading">Industry Leadership</span>
-          <h2>Why Wellness Leaders Partner With WIQS</h2>
+          <span class="subheading">Our Role &amp; Governance</span>
+          <h2>Why Wellness Leaders Engage With WIQS</h2>
         </div>
 
         <div class="grid-3">
@@ -131,7 +192,7 @@
         </div>
 
         <!-- Qualification Ownership -->
-        <div class="card" style="margin-top: 32px;">
+        <div class="card" style="margin-top: 32px; border-left: 5px solid var(--burgundy);">
           <h4>Qualification Ownership</h4>
           <p style="margin-bottom: 18px;">WIQS Collective owns and manages Australia's nationally recognised weight management qualifications. Our role includes:</p>
           <ul class="check-list" style="columns: 2;">
@@ -147,34 +208,40 @@
       </section>
 
       <!-- Leadership Snapshot -->
-      <section class="section">
+      <section class="section reveal">
         <div class="section-header">
           <span class="subheading">Governance &amp; Direction</span>
           <h2>Leadership Snapshot</h2>
         </div>
 
         <div class="grid-2">
-          <div class="card">
-            <h4>Laura Thompson</h4>
-            <h3>Co-Founder and Director</h3>
+          <div class="card" style="display: flex; align-items: center; gap: 22px;">
+            <img src="images/laura-thompson.png" alt="Laura Thompson" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--cream); flex-shrink: 0;">
+            <div>
+              <h4 style="margin-bottom: 4px;">Laura Thompson</h4>
+              <h3 style="margin-bottom: 0;">Co-Founder and Director</h3>
+            </div>
           </div>
-          <div class="card">
-            <h4>Shilpa Smith</h4>
-            <h3>Co-Founder and Director</h3>
+          <div class="card" style="display: flex; align-items: center; gap: 22px;">
+            <img src="images/shilpa-smith.png" alt="Shilpa Smith" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--cream); flex-shrink: 0;">
+            <div>
+              <h4 style="margin-bottom: 4px;">Shilpa Smith</h4>
+              <h3 style="margin-bottom: 0;">Co-Founder and Director</h3>
+            </div>
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 30px;">
+        <div style="text-align: center; margin-top: 32px;">
           <a href="leadership.html" class="btn btn-primary">Meet the Directors</a>
         </div>
       </section>
 
       <!-- Short Enquiry Form & Contact Pathway -->
-      <section class="section">
+      <section class="section reveal">
         <div class="section-header">
           <span class="subheading">Connect With Us</span>
           <h2>Enquire Now</h2>
-          <p>Reach out regarding qualification ownership, Scope of Practice standards, or training pathways.</p>
+          <p>Reach out regarding qualification ownership, Scope of Practice standards, or training enquiries.</p>
         </div>
 
         <div class="form-container">
@@ -193,7 +260,7 @@
     </div>
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER (ASQA PRE-TPA COMPLIANT) -->
   <footer>
     <div class="footer-grid">
       <div>
@@ -206,7 +273,7 @@
         <p>Wellness Industry Quality &amp; Standards Collective</p>
       </div>
       <div>
-        <div class="footer-label">Training &amp; Assessment Delivery Partner</div>
+        <div class="footer-label">Training &amp; Assessment Delivered By</div>
         <p>The Benchmarque Group Pty Ltd<br>Registered Training Organisation (RTO 21824)</p>
       </div>
     </div>
@@ -214,6 +281,36 @@
       © 2026 Wellness Industry Quality &amp; Standards Collective. All rights reserved.
     </div>
   </footer>
+
+  <!-- Scroll Reveal & Counter Script -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.counter').forEach(counter => {
+            if (counter.dataset.animated) return;
+            counter.dataset.animated = 'true';
+            const target = +counter.dataset.target;
+            let count = 0;
+            const step = Math.ceil(target / 45);
+            const tick = () => {
+              count += step;
+              if (count >= target) {
+                counter.textContent = target + '+';
+              } else {
+                counter.textContent = count + '+';
+                requestAnimationFrame(tick);
+              }
+            };
+            tick();
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 
 </body>
 </html>
