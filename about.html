@@ -299,17 +299,20 @@
   </footer>
 
   <script>
-    // Adaptive header on scroll
-    const header = document.querySelector('#main-header');
-    const navLogo = document.querySelector('#nav-logo');
     
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 500) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    });
+    // Adaptive header on scroll with logo swap
+const header = document.querySelector('header');
+const navLogo = document.querySelector('.logoimg');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 500) {
+    header.classList.add('scrolled');
+    navLogo.src = 'images/wiqs-black.png';
+  } else {
+    header.classList.remove('scrolled');
+    navLogo.src = 'images/wiqs-white.png';
+  }
+});
 
     // Timeline reveal on scroll
     const timelineObserver = new IntersectionObserver((entries) => {
