@@ -14,6 +14,109 @@
       if (d.head) d.head.appendChild(s);
     })(document, window, 'BrevoConversations');
   </script>
+  <style>
+    /* Adaptive Header: Transparent to Solid with Color Transitions */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0);
+      backdrop-filter: blur(0px);
+      border-bottom: 1px solid rgba(216, 200, 179, 0);
+      padding: 12px 40px;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    header.scrolled {
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(216, 200, 179, 0.7);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Logo transitions from white to black */
+    .logoimg {
+      height: 76px;
+      display: block;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: brightness(10);
+    }
+
+    header.scrolled .logoimg {
+      filter: brightness(1);
+    }
+
+    /* Navigation text transitions from white to dark */
+    nav a {
+      text-decoration: none;
+      color: var(--white);
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 600;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    header.scrolled nav a {
+      color: var(--burgundy);
+    }
+
+    /* Navigation underline - cream on select, then green when scrolled */
+    nav a:not(.btn)::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--cream);
+      transition: width 0.3s ease;
+    }
+
+    nav a:not(.btn):hover::after,
+    nav a:not(.btn).active::after {
+      width: 100%;
+    }
+
+    header.scrolled nav a:not(.btn)::after {
+      background-color: var(--forest-green);
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--cream);
+    }
+
+    header.scrolled nav a:hover,
+    header.scrolled nav a.active {
+      color: var(--forest-green);
+    }
+
+    /* Button transitions from burgundy to green */
+    .btn-primary {
+      background-color: var(--burgundy);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(97, 27, 42, 0.22);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    header.scrolled .btn-primary {
+      background-color: var(--forest-green);
+      box-shadow: 0 4px 14px rgba(31, 75, 60, 0.2);
+    }
+
+    .btn-primary:hover {
+      background-color: #4a131f;
+      box-shadow: 0 8px 20px rgba(97, 27, 42, 0.32);
+    }
+
+    header.scrolled .btn-primary:hover {
+      background-color: #16362b;
+      box-shadow: 0 8px 20px rgba(31, 75, 60, 0.3);
+    }
+  </style>
 </head>
 <body>
 
@@ -39,16 +142,16 @@
     </div>
   </header>
 
-  <section class="sticky-banner" style="background-image: url('images/limestone-cliffs.jpg');"></section>
+  <section class="sticky-banner" style="background-image: url('images/limestone-cliffs.jpg');">
+    <div class="banner-content">
+      <p class="subheading" style="color: var(--cream); margin-bottom: 12px;">Our Story</p>
+      <h1>Stewardship of Australia's Weight Management Qualifications</h1>
+      <p>Continuing a decade-long legacy of qualification stewardship, workforce capability and professional standards leadership.</p>
+    </div>
+  </section>
 
   <main class="scrolling-content">
     <div class="container">
-
-      <div class="banner-content">
-        <p class="subheading" style="color: var(--forest-green); margin-bottom: 12px;">Our Story</p>
-        <h1>Stewardship of Australia's Weight Management Qualifications</h1>
-        <p>Continuing a decade-long legacy of qualification stewardship, workforce capability and professional standards leadership.</p>
-      </div>
 
       <section class="section section-header">
         <span class="subheading">Our History</span>
@@ -156,7 +259,7 @@
 
   <script>
     // Timeline reveal on scroll
-    const observer = new IntersectionObserver((entries) => {
+    const timelineObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
@@ -164,7 +267,17 @@
       });
     }, { threshold: 0.12 });
 
-    document.querySelectorAll('.timeline-item.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.timeline-item.reveal').forEach(el => timelineObserver.observe(el));
+
+    // Adaptive header on scroll
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
   </script>
 
 </body>
