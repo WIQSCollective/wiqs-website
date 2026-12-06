@@ -477,3 +477,32 @@ footer {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 40px;
   border-bottom: 1px solid rgba(216, 20
+  }                              
+
+/* Benchmarque Group Logos */
+.delivery-callout-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.delivery-callout-text {
+  flex: 1;
+  min-width: 260px;
+}
+
+.benchmarque-rgb-logo {
+  max-height: 62px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.benchmarque-white-logo {
+  max-height: 48px;
+  width: auto;
+  display: block;
+  margin-bottom: 10px;
+}
