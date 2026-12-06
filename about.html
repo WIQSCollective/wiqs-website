@@ -15,80 +15,87 @@
     })(document, window, 'BrevoConversations');
   </script>
   <style>
-    /* Persistent Fixed Navigation: Starts transparent, becomes solid on scroll */
+    /* Persistent Fixed Navigation: Starts transparent, turns solid on scroll */
     header {
       position: fixed;
       top: 0;
-      left: 0;
-      right: 0;
-      z-index: 999;
-      background-color: rgba(255, 255, 255, 0);
-      transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      backdrop-filter: blur(0px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0);
+      width: 100%;
+      z-index: 1000;
+      background-color: transparent;
+      transition: background-color 0.35s ease, box-shadow 0.35s ease;
     }
 
     header.scrolled {
-      background-color: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid #E8E8E8;
+      background-color: #FEFDFB;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     header.scrolled .logoimg {
-      content: url('images/wiqs-black.png');
+      transition: opacity 0.3s ease;
     }
 
     header.scrolled nav a {
-      color: #333;
+      color: #2D3436;
+      transition: color 0.3s ease;
     }
 
     header.scrolled nav a.active {
-      color: #3A5A49;
+      color: #2D3436;
+      border-bottom: 2px solid #2D3436;
     }
 
-    header.scrolled nav .btn-primary {
-      background-color: #3A5A49 !important;
+    header.scrolled .btn-primary {
+      background-color: #2D5047 !important;
+      color: #fff !important;
+      transition: background-color 0.3s ease;
     }
 
+    header.scrolled .btn-primary:hover {
+      background-color: #1a3330 !important;
+    }
+
+    /* Navigation Container */
     .nav-container {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 16px 40px;
-      max-width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
     }
 
     .logoimg {
       height: 48px;
       width: auto;
-      max-width: 180px;
-      transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-
-    nav {
-      display: flex;
-      gap: 32px;
+      max-width: 150px;
     }
 
     nav ul {
       display: flex;
-      gap: 32px;
+      gap: 36px;
       list-style: none;
       margin: 0;
       padding: 0;
+      align-items: center;
     }
 
     nav a {
       text-decoration: none;
-      color: #fff;
-      font-size: 0.95rem;
+      color: #FEFDFB;
       font-weight: 500;
-      transition: color 0.35s ease;
-      position: relative;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    nav a:hover {
+      color: #D8C8B3;
     }
 
     nav a.active {
       color: #D8C8B3;
+      border-bottom: 2px solid #D8C8B3;
     }
 
     .dropdown {
@@ -100,73 +107,70 @@
       position: absolute;
       top: 100%;
       left: 0;
-      background: #fff;
+      background-color: rgba(45, 80, 71, 0.95);
       border-radius: 8px;
-      list-style: none;
-      padding: 10px 0;
-      margin: 10px 0 0 0;
+      padding: 12px 0;
       min-width: 280px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
-      z-index: 1000;
-    }
-
-    .dropdown-menu li {
-      padding: 0;
-    }
-
-    .dropdown-menu a {
-      display: block;
-      padding: 10px 20px;
-      color: #333;
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: background 0.2s ease;
-    }
-
-    .dropdown-menu a:hover {
-      background: #f5f5f5;
+      z-index: 1001;
+      margin-top: 8px;
     }
 
     .dropdown:hover .dropdown-menu {
       display: block;
     }
 
-    .btn {
-      padding: 10px 18px;
-      border-radius: 4px;
+    .dropdown-menu li {
+      list-style: none;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 20px;
+      color: #FEFDFB;
       text-decoration: none;
       font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.35s ease;
-      border: none;
-      cursor: pointer;
+      border-bottom: none;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: rgba(0, 0, 0, 0.1);
+      color: #D8C8B3;
+    }
+
+    /* Button Styling */
+    .btn {
       display: inline-block;
+      padding: 10px 20px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
     }
 
     .btn-primary {
-      background-color: #921E3D;
+      background-color: #A91D3A;
       color: #fff;
     }
 
     .btn-primary:hover {
-      background-color: #7A1830;
+      background-color: #8b1829;
     }
 
-    /* STICKY BANNER */
+    /* Banner Section */
     .sticky-banner {
-      position: sticky;
-      top: 64px;
-      height: 420px;
-      background-attachment: fixed;
       background-size: cover;
       background-position: center;
+      background-attachment: fixed;
+      min-height: 500px;
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+      margin-top: 80px;
       text-align: center;
-      color: #fff;
-      z-index: 10;
-      margin-top: 64px;
+      border-radius: 0 0 16px 16px;
     }
 
     .sticky-banner::before {
@@ -176,95 +180,98 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(58, 90, 73, 0.68);
-      z-index: -1;
+      background-color: rgba(45, 80, 71, 0.52);
+      border-radius: 0 0 16px 16px;
     }
 
     .banner-content {
       position: relative;
-      z-index: 1;
-      max-width: 800px;
-      padding: 0 40px;
+      z-index: 2;
+      color: #FEFDFB;
+      max-width: 900px;
+      padding: 60px 40px;
     }
 
     .banner-content h1 {
-      font-size: 2.4rem;
+      font-size: 3rem;
       font-weight: 700;
-      margin: 0;
-      line-height: 1.3;
+      line-height: 1.2;
+      margin: 20px 0 20px 0;
+      letter-spacing: -0.5px;
     }
 
     .banner-content p {
       font-size: 1.1rem;
+      line-height: 1.6;
+      color: #D8C8B3;
       margin: 16px 0 0 0;
-      opacity: 0.95;
     }
 
     .subheading {
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 1px;
+      font-size: 0.9rem;
       text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: #D8C8B3;
     }
 
-    /* SCROLLING CONTENT WITH ROUNDED TOP CORNERS */
+    /* Scrolling Content */
     .scrolling-content {
-      background: #fff;
-      border-radius: 16px 16px 0 0;
       position: relative;
+      background-color: #FEFDFB;
+      border-radius: 16px 16px 0 0;
       margin-top: -1px;
     }
 
     .container {
-      max-width: 900px;
+      max-width: 1000px;
       margin: 0 auto;
       padding: 60px 40px;
     }
 
+    /* Section Styling */
     .section {
       margin-bottom: 48px;
     }
 
+    .section-header {
+      margin-bottom: 36px;
+    }
+
     .section-header h2 {
-      font-size: 1.8rem;
+      font-size: 2.2rem;
       font-weight: 700;
+      color: #2D3436;
       margin: 12px 0 20px 0;
-      color: #333;
+      line-height: 1.3;
     }
 
     .section-header p {
       font-size: 1rem;
-      line-height: 1.6;
-      color: #666;
-      margin-bottom: 12px;
+      line-height: 1.7;
+      color: #555;
+      margin: 0;
     }
 
-    /* TIMELINE STYLES */
+    /* Timeline Styling */
     .timeline-item {
-      display: grid;
-      grid-template-columns: 100px 1fr;
-      gap: 32px;
+      display: flex;
+      gap: 30px;
       margin-bottom: 36px;
       padding-bottom: 36px;
-      border-bottom: 1px solid #E8E8E8;
+      border-left: 3px solid #A91D3A;
+      padding-left: 24px;
+      margin-left: 0;
+      position: relative;
+      animation: timelineSlide 0.75s ease-out forwards;
       opacity: 0;
-      transform: translateX(-30px);
-      animation: slideInTimeline 0.6s ease-out forwards;
+      transform: translateX(-20px);
     }
 
-    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
-    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
-    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
-    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
-    .timeline-item:nth-child(5) { animation-delay: 0.5s; }
-    .timeline-item:nth-child(6) { animation-delay: 0.6s; }
-    .timeline-item:nth-child(7) { animation-delay: 0.7s; }
-    .timeline-item:nth-child(8) { animation-delay: 0.8s; }
-
-    @keyframes slideInTimeline {
+    @keyframes timelineSlide {
       from {
         opacity: 0;
-        transform: translateX(-30px);
+        transform: translateX(-20px);
       }
       to {
         opacity: 1;
@@ -272,17 +279,28 @@
       }
     }
 
+    .timeline-item:nth-child(1) { animation-delay: 0s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(5) { animation-delay: 0.4s; }
+    .timeline-item:nth-child(6) { animation-delay: 0.5s; }
+    .timeline-item:nth-child(7) { animation-delay: 0.6s; }
+    .timeline-item:nth-child(8) { animation-delay: 0.7s; }
+
     .timeline-year {
-      font-size: 1.5rem;
+      font-size: 1.8rem;
       font-weight: 700;
-      color: #3A5A49;
+      color: #2D5047;
+      min-width: 80px;
+      flex-shrink: 0;
     }
 
     .timeline-title {
       font-size: 1.1rem;
-      font-weight: 700;
-      color: #333;
-      margin-bottom: 8px;
+      font-weight: 600;
+      color: #2D3436;
+      margin-bottom: 6px;
     }
 
     .timeline-item p {
@@ -292,52 +310,52 @@
       margin: 0;
     }
 
-    /* CARD STYLES */
+    /* Card Styling */
     .card {
-      background: #F8F7F5;
+      background-color: #FAFAF9;
       border-radius: 8px;
       padding: 32px;
-      margin-top: 24px;
+      border: 1px solid #E5E5E5;
     }
 
     .card h2 {
-      font-size: 1.6rem;
+      color: #2D3436;
+      font-size: 1.8rem;
       font-weight: 700;
-      color: #333;
     }
 
     .card p {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: #666;
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.7;
     }
 
     .check-list {
       list-style: none;
       padding: 0;
-      margin: 16px 0 0 0;
+      margin: 0;
     }
 
     .check-list li {
-      padding: 8px 0 8px 28px;
+      padding-left: 24px;
+      margin-bottom: 10px;
       position: relative;
-      font-size: 0.95rem;
-      line-height: 1.5;
-      color: #333;
+      color: #2D3436;
+      font-weight: 500;
     }
 
     .check-list li::before {
       content: '✓';
       position: absolute;
       left: 0;
-      color: #3A5A49;
+      color: #2D5047;
       font-weight: 700;
     }
 
-    /* FOOTER */
+    /* Footer */
     footer {
-      background: #3A5A49;
-      color: #fff;
+      background-color: #2D3436;
+      color: #FEFDFB;
       padding: 48px 40px 20px;
       margin-top: 60px;
     }
@@ -349,77 +367,73 @@
       max-width: 1200px;
       margin: 0 auto 32px;
       padding-bottom: 32px;
-      border-bottom: 1px solid rgba(255,255,255,0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .footer-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin: 8px 0 4px 0;
-    }
-
-    .footer-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+      font-size: 0.95rem;
+      font-weight: 600;
       color: #D8C8B3;
       margin-bottom: 8px;
     }
 
-    .footer-bottom {
-      text-align: center;
-      font-size: 0.85rem;
+    .footer-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
       color: #D8C8B3;
-      max-width: 1200px;
-      margin: 0 auto;
+      margin-bottom: 10px;
     }
 
     footer p {
       font-size: 0.9rem;
-      line-height: 1.5;
+      line-height: 1.6;
+      color: #FEFDFB;
       margin: 0;
-      opacity: 0.9;
     }
 
-    /* RESPONSIVE */
+    .footer-bottom {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #999;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
     @media (max-width: 768px) {
       .nav-container {
         padding: 12px 20px;
-      }
-
-      nav {
+        flex-direction: column;
         gap: 16px;
       }
 
       nav ul {
-        gap: 16px;
-      }
-
-      .sticky-banner {
-        height: 280px;
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
       }
 
       .banner-content h1 {
-        font-size: 1.6rem;
-      }
-
-      .container {
-        padding: 40px 20px;
-      }
-
-      .timeline-item {
-        grid-template-columns: 60px 1fr;
-        gap: 20px;
-      }
-
-      .timeline-year {
-        font-size: 1.1rem;
+        font-size: 2rem;
       }
 
       .footer-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 24px;
       }
     }
   </style>
@@ -437,8 +451,8 @@
           <li class="dropdown">
             <a href="courses.html">Courses ▾</a>
             <ul class="dropdown-menu">
-              <li><a href="cert-iv.html">10576NAT Certificate IV in Weight Management</a></li>
-              <li><a href="diploma.html">10698NAT Diploma of Weight Management</a></li>
+              <li><a href="cert-iv.html">11407NAT Certificate IV in Weight Management</a></li>
+              <li><a href="diploma.html">11133NAT Diploma of Weight Management</a></li>
             </ul>
           </li>
           <li><a href="scope-of-practice.html">Scope of Practice</a></li>
@@ -450,7 +464,7 @@
 
   <section class="sticky-banner" style="background-image: url('images/limestone-cliffs.jpg');">
     <div class="banner-content">
-      <p class="subheading" style="color: #D8C8B3; margin-bottom: 12px;">Our Story</p>
+      <p class="subheading">Our Story</p>
       <h1>Stewardship of Australia's Weight Management Qualifications</h1>
       <p>Continuing a decade-long legacy of qualification stewardship, workforce capability and professional standards leadership.</p>
     </div>
@@ -459,13 +473,13 @@
   <main class="scrolling-content">
     <div class="container">
 
-      <section class="section section-header">
+      <section class="section section-header reveal">
         <span class="subheading">Our History</span>
         <h2>From Practitioner Self-Regulation to National Recognition</h2>
         <p>The Australian weight management profession evolved from practitioner-led education and self-regulation to nationally recognised qualifications and industry standards. WIQS Collective now stewards that evolution, ensuring the qualifications maintain quality, integrity and professional credibility across all sectors.</p>
       </section>
 
-      <section class="section">
+      <section class="section reveal">
         <div class="section-header">
           <span class="subheading">Milestones</span>
           <h2>Industry Timeline</h2>
@@ -536,7 +550,7 @@
         </div>
       </section>
 
-      <section class="section">
+      <section class="section reveal">
         <div class="card">
           <span class="subheading">As Qualification Custodian</span>
           <h2 style="margin: 10px 0 18px 0;">Our Accountability</h2>
@@ -560,21 +574,21 @@
     <div class="footer-grid" style="align-items: start;">
       <div>
         <img src="images/wiqs-white.png" alt="WIQS Collective Logo" style="height: 54px; width: auto; max-width: 180px; display: block; margin-bottom: 14px;">
-        <div class="footer-title">Wellness Industry Quality &amp; Standards Collective</div>
+        <div class="footer-title">Wellness Industry Quality & Standards Collective</div>
         <p style="font-size: 0.9rem; color: #D8C8B3;">Custodian of Australia's Nationally Recognised Weight Management Qualifications</p>
       </div>
       <div>
         <div class="footer-label">Qualification Owner</div>
-        <p style="margin-top: 8px;">Wellness Industry Quality &amp; Standards Collective</p>
+        <p style="margin-top: 8px;">Wellness Industry Quality & Standards Collective</p>
       </div>
       <div>
-        <div class="footer-label">Training &amp; Assessment Delivered By</div>
+        <div class="footer-label">Training & Assessment Delivered By</div>
         <img src="images/benchmarque-group-logo-white.png" alt="The Benchmarque Group Logo" style="height: 46px; width: auto; max-width: 190px; display: block; margin: 10px 0 12px 0;">
         <p>The Benchmarque Group Pty Ltd<br>Registered Training Organisation (RTO 21824)</p>
       </div>
     </div>
     <div class="footer-bottom">
-      © 2026 Wellness Industry Quality &amp; Standards Collective. All rights reserved.
+      © 2026 Wellness Industry Quality & Standards Collective. All rights reserved.
     </div>
   </footer>
 
@@ -588,6 +602,17 @@
         header.classList.remove('scrolled');
       }
     });
+
+    // Reveal animation on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 
 </body>
