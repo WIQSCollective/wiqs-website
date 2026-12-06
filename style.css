@@ -479,12 +479,12 @@ footer {
   border-bottom: 1px solid rgba(216, 20
   }                              
 
-/* Benchmarque Group Logos */
+/* Benchmarque Group Logos (Strict Sizing) */
 .delivery-callout-flex {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
@@ -494,15 +494,21 @@ footer {
 }
 
 .benchmarque-rgb-logo {
-  max-height: 62px;
-  width: auto;
+  max-height: 48px !important;
+  max-width: 170px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
   display: block;
   flex-shrink: 0;
 }
 
 .benchmarque-white-logo {
-  max-height: 48px;
-  width: auto;
+  max-height: 38px !important;
+  max-width: 150px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
   display: block;
   margin-bottom: 10px;
 }
