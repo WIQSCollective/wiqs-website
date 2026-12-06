@@ -14,12 +14,319 @@
       if (d.head) d.head.appendChild(s);
     })(document, window, 'BrevoConversations');
   </script>
+  <style>
+    /* Persistent Fixed Navigation: Starts transparent over hero banner */
+    .hero-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: transparent;
+      backdrop-filter: none;
+      border-bottom: 1px solid rgba(216, 200, 179, 0.35);
+      box-shadow: none;
+      transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, padding 0.35s ease;
+      padding: 12px 40px;
+    }
+
+    .hero-header nav a:not(.btn) {
+      color: #FFFFFF;
+      transition: color 0.35s ease;
+    }
+
+    .hero-header nav a:not(.btn)::after {
+      background-color: #D8C8B3;
+    }
+
+    .hero-header nav a:not(.btn):hover,
+    .hero-header nav a:not(.btn).active {
+      color: #D8C8B3;
+    }
+
+    .hero-header .dropdown-menu li a {
+      color: #222222;
+    }
+
+    .hero-header .dropdown-menu li a:hover {
+      color: #1F4B3C;
+    }
+
+    .hero-header .nav-cta {
+      background-color: var(--burgundy);
+      color: #FFFFFF !important;
+      padding: 10px 18px;
+      border-radius: 4px;
+      transition: background-color 0.35s ease, transform 0.25s ease;
+    }
+
+    /* Scrolled State: Solid white bar, black logo, black text, forest green button */
+    .hero-header.scrolled {
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--cream);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      padding: 8px 40px;
+    }
+
+    .hero-header.scrolled nav a:not(.btn) {
+      color: #111111;
+    }
+
+    .hero-header.scrolled nav a:not(.btn)::after {
+      background-color: var(--forest-green);
+    }
+
+    .hero-header.scrolled nav a:not(.btn):hover,
+    .hero-header.scrolled nav a:not(.btn).active {
+      color: var(--forest-green);
+    }
+
+    .hero-header.scrolled .nav-cta {
+      background-color: var(--forest-green);
+      color: #FFFFFF !important;
+      border-radius: 4px;
+    }
+
+    .hero-header.scrolled .nav-cta:hover {
+      background-color: #16362b;
+    }
+
+    /* Sticky Banner: Behind content with proper z-index */
+    .sticky-banner {
+      position: sticky;
+      top: 0;
+      height: 65vh;
+      min-height: 480px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 1;
+      padding-top: 90px;
+    }
+
+    .sticky-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(31, 75, 60, 0.42), rgba(97, 27, 42, 0.58));
+      z-index: 0;
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      padding: 0 24px;
+      color: var(--white);
+    }
+
+    .banner-content h1 {
+      color: var(--white);
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      margin-bottom: 18px;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .banner-content p {
+      font-size: 1.12rem;
+      color: var(--bg-offwhite);
+      max-width: 700px;
+      margin: 0 auto 30px auto;
+    }
+
+    /* Scrolling Content: Rounded corners, layered on top */
+    .scrolling-content {
+      position: relative;
+      z-index: 2;
+      background-color: var(--bg-offwhite);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.1);
+      padding: 80px 24px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    /* Grid Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    /* Card Styles - 8px border radius */
+    .card {
+      background: var(--white);
+      border: 1px solid rgba(216, 200, 179, 0.7);
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 34px rgba(97, 27, 42, 0.08);
+      border-color: var(--cream);
+    }
+
+    .card h3 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #8B3A3A;
+      margin: 0 0 8px 0;
+      font-weight: 600;
+    }
+
+    .card h4 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.6rem;
+      color: #2C2C2C;
+      margin: 0 0 20px 0;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .card p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #4A4A4A;
+    }
+
+    /* Compliance Callout */
+    .compliance-box {
+      background-color: var(--white);
+      border-left: 5px solid var(--forest-green);
+      padding: 26px 32px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .compliance-box h3 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.4rem;
+      color: #2C2C2C;
+      font-weight: 400;
+      margin: 0 0 12px 0;
+    }
+
+    .compliance-box p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #4A4A4A;
+      margin: 0;
+    }
+
+    .subheading {
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #8B3A3A;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 2.2rem;
+      color: #2C2C2C;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    /* Button Styles - 4px border radius */
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      border-radius: 4px;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--burgundy);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(97, 27, 42, 0.22);
+      border-radius: 4px;
+    }
+
+    .btn-primary:hover {
+      background-color: #4a131f;
+      box-shadow: 0 8px 20px rgba(97, 27, 42, 0.32);
+    }
+
+    .btn-secondary {
+      background-color: var(--forest-green);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(31, 75, 60, 0.2);
+      border-radius: 4px;
+    }
+
+    .btn-secondary:hover {
+      background-color: #16362b;
+      box-shadow: 0 8px 20px rgba(31, 75, 60, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .hero-header { padding: 12px 20px; }
+      .hero-header.scrolled { padding: 8px 20px; }
+      .sticky-banner { padding-top: 90px; }
+    }
+  </style>
 </head>
 <body>
 
-  <header>
+  <!-- PERSISTENT ADAPTIVE NAVIGATION -->
+  <header id="main-header" class="hero-header">
     <div class="nav-container">
-      <a href="index.html"><img src="images/wiqs-black.png" class="logoimg" alt="WIQS Collective Logo"></a>
+      <a href="index.html">
+        <img id="nav-logo" src="images/wiqs-white.png" class="logoimg" alt="WIQS Collective Logo">
+      </a>
       <nav>
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -33,15 +340,16 @@
             </ul>
           </li>
           <li><a href="scope-of-practice.html">Scope of Practice</a></li>
-          <li><a href="enquire.html" class="btn btn-primary" style="padding: 10px 18px; color: #fff;">Enquire Now</a></li>
+          <li><a href="enquire.html" class="btn nav-cta">Enquire Now</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
+  <!-- STICKY BANNER WITH CONTENT INSIDE -->
   <section class="sticky-banner" style="background-image: url('images/rivers-systems.jpg');">
     <div class="banner-content">
-      <p class="subheading" style="color: #D8C8B3; margin-bottom: 12px;">Nationally Recognised Qualifications</p>
+      <p class="subheading" style="color: #D8C8B3; margin-bottom: 12px;">Accredited Vocational Pathways</p>
       <h1>Accredited Weight Management Qualifications</h1>
       <p>Evidence-informed vocational pathways designed for adult preventative health, behaviour change, and professional wellness practice across Australia.</p>
     </div>
@@ -71,7 +379,7 @@
           <div class="card">
             <h3>11407NAT</h3>
             <h4>Certificate IV in Weight Management</h4>
-            <p style="margin-bottom: 16px;"><strong>Overview:</strong> A foundational nationally recognised qualification equipping practitioners to deliver structured lifestyle support, behaviour change coaching, and preventative health education within clear professional boundaries.</p>
+            <p style="margin-bottom: 16px;"><strong>Overview:</strong> A foundational vocational qualification equipping practitioners to deliver evidence-based behaviour change coaching, structured lifestyle support, and preventative health education within clear professional boundaries.</p>
             <p style="margin-bottom: 24px;"><strong>Career Outcomes:</strong> Weight Management Practitioner, Health and Wellness Coach, Lifestyle Support Consultant, Preventative Health Educator.</p>
             <a href="cert-iv.html" class="btn btn-secondary">Learn More</a>
           </div>
@@ -80,7 +388,7 @@
           <div class="card">
             <h3>11133NAT</h3>
             <h4>Diploma of Weight Management</h4>
-            <p style="margin-bottom: 16px;"><strong>Overview:</strong> An advanced vocational qualification building higher-order practitioner capability, complex lifestyle program design, multidisciplinary referral collaboration, and evidence-informed practice.</p>
+            <p style="margin-bottom: 16px;"><strong>Overview:</strong> An advanced vocational qualification building specialist practitioner capability in complex lifestyle program design, multidisciplinary collaboration with allied health and medical professionals, and evidence-informed clinical practice.</p>
             <p style="margin-bottom: 24px;"><strong>Career Outcomes:</strong> Senior Weight Management Practitioner, Wellness Program Coordinator, Allied Health &amp; Medical Practice Lifestyle Consultant, Industry Leader.</p>
             <a href="diploma.html" class="btn btn-secondary">Learn More</a>
           </div>
@@ -91,7 +399,7 @@
     </div>
   </main>
 
- <<!-- FOOTER (ASQA PRE-TPA COMPLIANT) -->
+  <!-- FOOTER (ASQA PRE-TPA COMPLIANT) -->
   <footer>
     <div class="footer-grid" style="align-items: start;">
       <div>
@@ -113,6 +421,22 @@
       © 2026 Wellness Industry Quality &amp; Standards Collective. All rights reserved.
     </div>
   </footer>
+
+  <!-- ADAPTIVE LOGO & SCROLL HANDLER -->
+  <script>
+    const header = document.querySelector('header');
+    const navLogo = document.querySelector('.logoimg');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        header.classList.add('scrolled');
+        navLogo.src = 'images/wiqs-black.png';
+      } else {
+        header.classList.remove('scrolled');
+        navLogo.src = 'images/wiqs-white.png';
+      }
+    });
+  </script>
 
 </body>
 </html>
