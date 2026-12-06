@@ -14,429 +14,6 @@
       if (d.head) d.head.appendChild(s);
     })(document, window, 'BrevoConversations');
   </script>
-  <style>
-    /* Persistent Fixed Navigation: Starts transparent, turns solid on scroll */
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      background-color: transparent;
-      transition: background-color 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    header.scrolled {
-      background-color: #FEFDFB;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
-    header.scrolled .logoimg {
-      transition: opacity 0.3s ease;
-    }
-
-    header.scrolled nav a {
-      color: #2D3436;
-      transition: color 0.3s ease;
-    }
-
-    header.scrolled nav a.active {
-      color: #2D3436;
-      border-bottom: 2px solid #2D3436;
-    }
-
-    header.scrolled .btn-primary {
-      background-color: #2D5047 !important;
-      color: #fff !important;
-      transition: background-color 0.3s ease;
-    }
-
-    header.scrolled .btn-primary:hover {
-      background-color: #1a3330 !important;
-    }
-
-    /* Navigation Container */
-    .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 40px;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .logoimg {
-      height: 48px;
-      width: auto;
-      max-width: 150px;
-    }
-
-    nav ul {
-      display: flex;
-      gap: 36px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      align-items: center;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: #FEFDFB;
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.3s ease;
-      border-bottom: 2px solid transparent;
-      padding-bottom: 2px;
-    }
-
-    nav a:hover {
-      color: #D8C8B3;
-    }
-
-    nav a.active {
-      color: #D8C8B3;
-      border-bottom: 2px solid #D8C8B3;
-    }
-
-    .dropdown {
-      position: relative;
-    }
-
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      background-color: rgba(45, 80, 71, 0.95);
-      border-radius: 8px;
-      padding: 12px 0;
-      min-width: 280px;
-      z-index: 1001;
-      margin-top: 8px;
-    }
-
-    .dropdown:hover .dropdown-menu {
-      display: block;
-    }
-
-    .dropdown-menu li {
-      list-style: none;
-    }
-
-    .dropdown-menu a {
-      display: block;
-      padding: 10px 20px;
-      color: #FEFDFB;
-      text-decoration: none;
-      font-size: 0.9rem;
-      border-bottom: none;
-    }
-
-    .dropdown-menu a:hover {
-      background-color: rgba(0, 0, 0, 0.1);
-      color: #D8C8B3;
-    }
-
-    /* Button Styling */
-    .btn {
-      display: inline-block;
-      padding: 10px 20px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      transition: all 0.3s ease;
-    }
-
-    .btn-primary {
-      background-color: #A91D3A;
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background-color: #8b1829;
-    }
-
-    /* Banner Section */
-    .sticky-banner {
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      min-height: 500px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      margin-top: 80px;
-      text-align: center;
-      border-radius: 0 0 16px 16px;
-    }
-
-    .sticky-banner::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: rgba(45, 80, 71, 0.52);
-      border-radius: 0 0 16px 16px;
-    }
-
-    .banner-content {
-      position: relative;
-      z-index: 2;
-      color: #FEFDFB;
-      max-width: 900px;
-      padding: 60px 40px;
-    }
-
-    .banner-content h1 {
-      font-size: 3rem;
-      font-weight: 700;
-      line-height: 1.2;
-      margin: 20px 0 20px 0;
-      letter-spacing: -0.5px;
-    }
-
-    .banner-content p {
-      font-size: 1.1rem;
-      line-height: 1.6;
-      color: #D8C8B3;
-      margin: 16px 0 0 0;
-    }
-
-    .subheading {
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-weight: 600;
-      color: #D8C8B3;
-    }
-
-    /* Scrolling Content */
-    .scrolling-content {
-      position: relative;
-      background-color: #FEFDFB;
-      border-radius: 16px 16px 0 0;
-      margin-top: -1px;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 60px 40px;
-    }
-
-    /* Section Styling */
-    .section {
-      margin-bottom: 48px;
-    }
-
-    .section-header {
-      margin-bottom: 36px;
-    }
-
-    .section-header h2 {
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: #2D3436;
-      margin: 12px 0 20px 0;
-      line-height: 1.3;
-    }
-
-    .section-header p {
-      font-size: 1rem;
-      line-height: 1.7;
-      color: #555;
-      margin: 0;
-    }
-
-    /* Timeline Styling */
-    .timeline-item {
-      display: flex;
-      gap: 30px;
-      margin-bottom: 36px;
-      padding-bottom: 36px;
-      border-left: 3px solid #A91D3A;
-      padding-left: 24px;
-      margin-left: 0;
-      position: relative;
-      animation: timelineSlide 0.75s ease-out forwards;
-      opacity: 0;
-      transform: translateX(-20px);
-    }
-
-    @keyframes timelineSlide {
-      from {
-        opacity: 0;
-        transform: translateX(-20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    .timeline-item:nth-child(1) { animation-delay: 0s; }
-    .timeline-item:nth-child(2) { animation-delay: 0.1s; }
-    .timeline-item:nth-child(3) { animation-delay: 0.2s; }
-    .timeline-item:nth-child(4) { animation-delay: 0.3s; }
-    .timeline-item:nth-child(5) { animation-delay: 0.4s; }
-    .timeline-item:nth-child(6) { animation-delay: 0.5s; }
-    .timeline-item:nth-child(7) { animation-delay: 0.6s; }
-    .timeline-item:nth-child(8) { animation-delay: 0.7s; }
-
-    .timeline-year {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: #2D5047;
-      min-width: 80px;
-      flex-shrink: 0;
-    }
-
-    .timeline-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #2D3436;
-      margin-bottom: 6px;
-    }
-
-    .timeline-item p {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: #666;
-      margin: 0;
-    }
-
-    /* Card Styling */
-    .card {
-      background-color: #FAFAF9;
-      border-radius: 8px;
-      padding: 32px;
-      border: 1px solid #E5E5E5;
-    }
-
-    .card h2 {
-      color: #2D3436;
-      font-size: 1.8rem;
-      font-weight: 700;
-    }
-
-    .card p {
-      color: #555;
-      font-size: 1rem;
-      line-height: 1.7;
-    }
-
-    .check-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .check-list li {
-      padding-left: 24px;
-      margin-bottom: 10px;
-      position: relative;
-      color: #2D3436;
-      font-weight: 500;
-    }
-
-    .check-list li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: #2D5047;
-      font-weight: 700;
-    }
-
-    /* Footer */
-    footer {
-      background-color: #2D3436;
-      color: #FEFDFB;
-      padding: 48px 40px 20px;
-      margin-top: 60px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 40px;
-      max-width: 1200px;
-      margin: 0 auto 32px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .footer-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #D8C8B3;
-      margin-bottom: 8px;
-    }
-
-    .footer-label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: 600;
-      color: #D8C8B3;
-      margin-bottom: 10px;
-    }
-
-    footer p {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: #FEFDFB;
-      margin: 0;
-    }
-
-    .footer-bottom {
-      text-align: center;
-      font-size: 0.8rem;
-      color: #999;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.75s ease, transform 0.75s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .nav-container {
-        padding: 12px 20px;
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      nav ul {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
-      }
-
-      .banner-content h1 {
-        font-size: 2rem;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-    }
-  </style>
 </head>
 <body>
 
@@ -451,8 +28,8 @@
           <li class="dropdown">
             <a href="courses.html">Courses ▾</a>
             <ul class="dropdown-menu">
-              <li><a href="cert-iv.html">11407NAT Certificate IV in Weight Management</a></li>
-              <li><a href="diploma.html">11133NAT Diploma of Weight Management</a></li>
+              <li><a href="cert-iv.html">10576NAT Certificate IV in Weight Management</a></li>
+              <li><a href="diploma.html">10698NAT Diploma of Weight Management</a></li>
             </ul>
           </li>
           <li><a href="scope-of-practice.html">Scope of Practice</a></li>
@@ -462,106 +39,91 @@
     </div>
   </header>
 
-  <section class="sticky-banner" style="background-image: url('images/limestone-cliffs.jpg');">
-    <div class="banner-content">
-      <p class="subheading">Our Story</p>
-      <h1>Stewardship of Australia's Weight Management Qualifications</h1>
-      <p>Continuing a decade-long legacy of qualification stewardship, workforce capability and professional standards leadership.</p>
-    </div>
-  </section>
+  <section class="sticky-banner" style="background-image: url('images/limestone-cliffs.jpg');"></section>
 
   <main class="scrolling-content">
     <div class="container">
 
-      <section class="section section-header reveal">
+      <div class="banner-content">
+        <p class="subheading" style="color: var(--forest-green); margin-bottom: 12px;">Our Story</p>
+        <h1>Stewardship of Australia's Weight Management Qualifications</h1>
+        <p>Continuing a decade-long legacy of qualification stewardship, workforce capability and professional standards leadership.</p>
+      </div>
+
+      <section class="section section-header">
         <span class="subheading">Our History</span>
         <h2>From Practitioner Self-Regulation to National Recognition</h2>
         <p>The Australian weight management profession evolved from practitioner-led education and self-regulation to nationally recognised qualifications and industry standards. WIQS Collective now stewards that evolution, ensuring the qualifications maintain quality, integrity and professional credibility across all sectors.</p>
+        <p style="margin-top: 16px;">WIQS Collective exists to continue that journey through qualification stewardship, workforce capability and professional standards leadership.</p>
       </section>
 
-      <section class="section reveal">
+      <section class="section">
         <div class="section-header">
           <span class="subheading">Milestones</span>
           <h2>Industry Timeline</h2>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-year">2013</div>
-          <div>
-            <div class="timeline-title">Australian Institute of Weight Loss Consultants</div>
-            <p>Development and delivery of the non-accredited Diploma of Weight Loss Consulting, demonstrating industry demand for structured, professional education.</p>
-          </div>
+          <div class="timeline-title">Australian Institute of Weight Loss Consultants</div>
+          <p>Development and delivery of the non-accredited Diploma of Weight Loss Consulting, supporting the emerging profession of weight management consulting in Australia.</p>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-year">2014</div>
-          <div>
-            <div class="timeline-title">Weight Management Council Australia</div>
-            <p>Industry Code of Practice formally approved, establishing the first benchmark for ethical and professional conduct within the weight management profession.</p>
-          </div>
+          <div class="timeline-title">Weight Management Council Australia</div>
+          <p>The industry's Code of Practice formally approved, establishing an important benchmark for ethical and professional conduct within the weight management profession.</p>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-year">2015</div>
-          <div>
-            <div class="timeline-title">Australia's First National Recognition</div>
-            <p>10576NAT Certificate IV in Weight Management accredited, establishing Australia's first formal national education pathway for practitioners entering the profession.</p>
-          </div>
+          <div class="timeline-title">Australia's First National Recognition</div>
+          <p>10576NAT Certificate IV in Weight Management accredited, establishing Australia's first formal national education pathway for practitioners entering the profession.</p>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-year">2018</div>
-          <div>
-            <div class="timeline-title">Advanced Qualification Pathway</div>
-            <p>10698NAT Diploma of Weight Management accredited, providing an advanced pathway for practitioners seeking broader skills and industry leadership capabilities.</p>
-          </div>
+          <div class="timeline-title">Australian College of Weight Management</div>
+          <p>10698NAT Diploma of Weight Management accredited, providing an advanced pathway for practitioners seeking broader skills and industry leadership capabilities.</p>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-year">2020</div>
-          <div>
-            <div class="timeline-title">Certificate IV Renewed</div>
-            <p>The qualification renewed and updated to ensure ongoing relevance, industry alignment, and workforce applicability across health sectors.</p>
-          </div>
+          <div class="timeline-title">Certificate IV Renewal</div>
+          <p>The qualification renewed and updated to ensure ongoing relevance, industry alignment, and workforce applicability.</p>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-year">2023</div>
-          <div>
-            <div class="timeline-title">Diploma Renewal</div>
-            <p>The Diploma renewed and aligned to industry needs following consultation with industry stakeholders and subject matter experts.</p>
-          </div>
+          <div class="timeline-title">Diploma Renewal</div>
+          <p>The Diploma of Weight Management renewed and aligned to industry needs following consultation with industry stakeholders and subject matter experts.</p>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-year">2025</div>
-          <div>
-            <div class="timeline-title">Certificate IV Redeveloped</div>
-            <p>Major review and redevelopment undertaken, ensuring continued alignment with contemporary wellness practice, behaviour change principles, and workforce requirements.</p>
-          </div>
+          <div class="timeline-title">Certificate IV Redeveloped</div>
+          <p>Major review and redevelopment undertaken, ensuring continued alignment with contemporary wellness practice, behaviour change principles, and workforce requirements.</p>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-year">2026</div>
-          <div>
-            <div class="timeline-title">WIQS Collective Takes Stewardship</div>
-            <p>Ownership and governance of both nationally recognised qualifications transfer to WIQS Collective, ensuring their ongoing quality, integrity, and future industry relevance.</p>
-          </div>
+          <div class="timeline-title">WIQS Collective Takes Stewardship</div>
+          <p>Ownership and stewardship of both nationally recognised qualifications transfers to WIQS Collective, ensuring their ongoing quality, integrity, and future industry relevance.</p>
         </div>
       </section>
 
-      <section class="section reveal">
+      <section class="section">
         <div class="card">
           <span class="subheading">As Qualification Custodian</span>
           <h2 style="margin: 10px 0 18px 0;">Our Accountability</h2>
-          <p style="margin-bottom: 20px;">WIQS Collective is accountable for:</p>
+          <p style="margin-bottom: 20px;">WIQS Collective is committed to maintaining and advancing Australia's weight management qualifications through:</p>
           <ul class="check-list" style="columns: 2;">
-            <li>Qualification quality and integrity</li>
+            <li>Qualification integrity and quality assurance</li>
             <li>Workforce capability development</li>
             <li>Professional standards leadership</li>
-            <li>Industry collaboration and stakeholder engagement</li>
+            <li>Industry collaboration and engagement</li>
             <li>Scope of Practice governance</li>
-            <li>Continuous improvement and currency</li>
+            <li>Continuous improvement and renewal</li>
           </ul>
         </div>
       </section>
@@ -573,7 +135,7 @@
   <footer>
     <div class="footer-grid" style="align-items: start;">
       <div>
-        <img src="images/wiqs-white.png" alt="WIQS Collective Logo" style="height: 54px; width: auto; max-width: 180px; display: block; margin-bottom: 14px;">
+        <img src="images/wiqs-white.png" alt="WIQS Collective Logo" class="footer-logo">
         <div class="footer-title">Wellness Industry Quality & Standards Collective</div>
         <p style="font-size: 0.9rem; color: #D8C8B3;">Custodian of Australia's Nationally Recognised Weight Management Qualifications</p>
       </div>
@@ -583,7 +145,7 @@
       </div>
       <div>
         <div class="footer-label">Training & Assessment Delivered By</div>
-        <img src="images/benchmarque-group-logo-white.png" alt="The Benchmarque Group Logo" style="height: 46px; width: auto; max-width: 190px; display: block; margin: 10px 0 12px 0;">
+        <img src="images/benchmarque-group-logo-white.png" alt="The Benchmarque Group Logo" class="benchmarque-white-logo">
         <p>The Benchmarque Group Pty Ltd<br>Registered Training Organisation (RTO 21824)</p>
       </div>
     </div>
@@ -593,17 +155,7 @@
   </footer>
 
   <script>
-    // Header scroll effect
-    const header = document.querySelector('header');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    });
-
-    // Reveal animation on scroll
+    // Timeline reveal on scroll
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -612,7 +164,7 @@
       });
     }, { threshold: 0.12 });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.timeline-item.reveal').forEach(el => observer.observe(el));
   </script>
 
 </body>
