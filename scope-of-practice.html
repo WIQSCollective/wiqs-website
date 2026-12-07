@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scope of Practice | WIQS Collective</title>
+  <title>Accredited Practising Weight Management Scope of Practice | WIQS Collective</title>
   <link rel="stylesheet" href="style.css">
   <script>
     (function(d, w, c) {
@@ -15,6 +15,202 @@
     })(document, window, 'BrevoConversations');
   </script>
   <style>
+    /* Persistent Fixed Navigation: Starts transparent over hero banner */
+    .hero-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: transparent;
+      backdrop-filter: none;
+      border-bottom: 1px solid rgba(216, 200, 179, 0.35);
+      box-shadow: none;
+      transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, padding 0.35s ease;
+      padding: 12px 40px;
+    }
+
+    .hero-header nav a:not(.btn) {
+      color: #FFFFFF;
+      transition: color 0.35s ease;
+    }
+
+    .hero-header nav a:not(.btn)::after {
+      background-color: #D8C8B3;
+    }
+
+    .hero-header nav a:not(.btn):hover,
+    .hero-header nav a:not(.btn).active {
+      color: #D8C8B3;
+    }
+
+    .hero-header .dropdown-menu li a {
+      color: #222222;
+    }
+
+    .hero-header .dropdown-menu li a:hover {
+      color: #1F4B3C;
+    }
+
+    .hero-header .nav-cta {
+      background-color: var(--burgundy);
+      color: #FFFFFF !important;
+      padding: 10px 18px;
+      border-radius: 4px;
+      transition: background-color 0.35s ease, transform 0.25s ease;
+    }
+
+    /* Scrolled State: Solid white bar, black logo, black text, forest green button */
+    .hero-header.scrolled {
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--cream);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      padding: 8px 40px;
+    }
+
+    .hero-header.scrolled nav a:not(.btn) {
+      color: #111111;
+    }
+
+    .hero-header.scrolled nav a:not(.btn)::after {
+      background-color: var(--forest-green);
+    }
+
+    .hero-header.scrolled nav a:not(.btn):hover,
+    .hero-header.scrolled nav a:not(.btn).active {
+      color: var(--forest-green);
+    }
+
+    .hero-header.scrolled .nav-cta {
+      background-color: var(--forest-green);
+      color: #FFFFFF !important;
+      border-radius: 4px;
+    }
+
+    .hero-header.scrolled .nav-cta:hover {
+      background-color: #16362b;
+    }
+
+    /* Sticky Banner: Behind content with proper z-index */
+    .sticky-banner {
+      position: sticky;
+      top: 0;
+      height: 65vh;
+      min-height: 480px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 1;
+      padding-top: 90px;
+    }
+
+    .sticky-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(31, 75, 60, 0.42), rgba(97, 27, 42, 0.58));
+      z-index: 0;
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      padding: 0 24px;
+      color: var(--white);
+    }
+
+    .banner-content h1 {
+      color: var(--white);
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      margin-bottom: 18px;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .banner-content p {
+      font-size: 1.12rem;
+      color: var(--bg-offwhite);
+      max-width: 700px;
+      margin: 0 auto 30px auto;
+    }
+
+    /* Scrolling Content: Rounded corners, layered on top */
+    .scrolling-content {
+      position: relative;
+      z-index: 2;
+      background-color: var(--bg-offwhite);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.1);
+      padding: 80px 24px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      margin-bottom: 30px;
+    }
+
+    /* Grid Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    /* Card Styles - 8px border radius */
+    .card {
+      background: var(--white);
+      border: 1px solid rgba(216, 200, 179, 0.7);
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 34px rgba(97, 27, 42, 0.08);
+      border-color: var(--cream);
+    }
+
+    /* Scope Table */
     .scope-table {
       width: 100%;
       border-collapse: collapse;
@@ -22,8 +218,10 @@
       background: #fff;
       border-radius: 8px;
       overflow: hidden;
+      border: 1px solid var(--cream);
       box-shadow: 0 6px 18px rgba(0,0,0,0.04);
     }
+
     .scope-table th {
       background-color: #611B2A;
       color: #fff;
@@ -34,20 +232,97 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
+
     .scope-table td {
       padding: 18px 20px;
       border-bottom: 1px solid #EAEAEA;
       vertical-align: top;
       font-size: 0.95rem;
     }
+
+    .subheading {
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #8B3A3A;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 2.2rem;
+      color: #2C2C2C;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.4rem;
+      color: #2C2C2C;
+      font-weight: 400;
+      margin: 0 0 12px 0;
+    }
+
+    h4 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.1rem;
+      color: #2C2C2C;
+      font-weight: 400;
+      margin: 0 0 12px 0;
+    }
+
+    .card p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #4A4A4A;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .check-list li {
+      padding-left: 24px;
+      margin-bottom: 10px;
+      position: relative;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: #4A4A4A;
+      line-height: 1.6;
+    }
+
+    .check-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #3B7B6F;
+      font-weight: bold;
+    }
+
     .exclusion-list {
       list-style: none;
+      padding: 0;
+      margin: 0;
     }
+
     .exclusion-list li {
       position: relative;
       padding-left: 28px;
       margin-bottom: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: #4A4A4A;
+      line-height: 1.6;
     }
+
     .exclusion-list li::before {
       content: "✕";
       position: absolute;
@@ -55,13 +330,77 @@
       color: #611B2A;
       font-weight: 700;
     }
+
+    .chip {
+      display: inline-block;
+      background-color: var(--bg-offwhite);
+      border: 1px solid var(--cream);
+      padding: 8px 16px;
+      border-radius: 20px;
+      margin-right: 10px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: #4A4A4A;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Button Styles - 4px border radius */
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      border-radius: 4px;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--burgundy);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(97, 27, 42, 0.22);
+      border-radius: 4px;
+    }
+
+    .btn-primary:hover {
+      background-color: #4a131f;
+      box-shadow: 0 8px 20px rgba(97, 27, 42, 0.32);
+    }
+
+    .btn-secondary {
+      background-color: var(--forest-green);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(31, 75, 60, 0.2);
+      border-radius: 4px;
+    }
+
+    .btn-secondary:hover {
+      background-color: #16362b;
+      box-shadow: 0 8px 20px rgba(31, 75, 60, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .hero-header { padding: 12px 20px; }
+      .hero-header.scrolled { padding: 8px 20px; }
+      .sticky-banner { padding-top: 90px; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
+  <!-- PERSISTENT ADAPTIVE NAVIGATION -->
+  <header id="main-header" class="hero-header">
     <div class="nav-container">
-      <a href="index.html"><img src="images/wiqs-black.png" class="logoimg" alt="WIQS Collective Logo"></a>
+      <a href="index.html">
+        <img id="nav-logo" src="images/wiqs-white.png" class="logoimg" alt="WIQS Collective Logo">
+      </a>
       <nav>
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -75,42 +414,47 @@
             </ul>
           </li>
           <li><a href="scope-of-practice.html" class="active">Scope of Practice</a></li>
-          <li><a href="enquire.html" class="btn btn-primary" style="padding: 10px 18px; color: #fff;">Enquire Now</a></li>
+          <li><a href="enquire.html" class="btn nav-cta">Enquire Now</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
+  <!-- STICKY BANNER WITH CONTENT INSIDE -->
   <section class="sticky-banner" style="background-image: url('images/limestone-cliffs.jpg');">
     <div class="banner-content">
       <p class="subheading" style="color: #D8C8B3; margin-bottom: 12px;">Professional Governance &amp; Consumer Safety</p>
       <h1>Accredited Practising Weight Management Scope of Practice</h1>
       <p>Clear professional boundaries, ethical obligations, and multidisciplinary referral pathways for accredited practitioners and specialists across Australia.</p>
-      <a href="docs/wiqs-scope-of-practice-v2.pdf" target="_blank" class="btn btn-primary">Download Full Scope of Practice (PDF)</a>
+      <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <a href="docs/wiqs-scope-of-practice-v2.pdf" target="_blank" class="btn btn-primary">Download Full Scope (PDF)</a>
+        <a href="enquire.html" class="btn btn-secondary">Get Qualified ↗</a>
+      </div>
     </div>
   </section>
 
+  <!-- SCROLLING CONTENT -->
   <main class="scrolling-content">
     <div class="container">
 
       <!-- Purpose & Professional Designations -->
       <section class="section">
         <div class="section-header">
-          <span class="subheading">Version 2.0 • Implemented June 2025</span>
+          <span class="subheading">Version 2.0 • Implemented June 2025 • To Be Reviewed June 2028</span>
           <h2>Purpose &amp; Protected Designations</h2>
-          <p>This Scope of Practice outlines the professional framework for graduates holding nationally recognised qualifications in weight management, detailing their roles, boundaries, and ethical standards to ensure safe, evidence-informed client care.</p>
+          <p>This Scope of Practice outlines the professional framework for graduates holding nationally recognised qualifications in weight management, detailing their roles, boundaries, and ethical standards to ensure safe, evidence-informed client care across Australia.</p>
         </div>
 
         <div class="grid-2">
           <div class="card">
             <h3>11407NAT Certificate IV in Weight Management</h3>
-            <h4>APWMP — Accredited Practising Weight Management Practitioner</h4>
+            <h4 style="color: var(--forest-green); margin-top: 8px;">APWMP — Accredited Practising Weight Management Practitioner</h4>
             <p><strong>Post-Nominal:</strong> CERTIV(WEIGHTMGT)</p>
             <p style="margin-top: 10px;">Available to graduates holding the minimum AQF Level 4 11407NAT Certificate IV in Weight Management who maintain active ABN or business registration, professional insurance, and compliance requirements.</p>
           </div>
           <div class="card">
             <h3>11133NAT Diploma of Weight Management</h3>
-            <h4>APWMS — Accredited Practising Weight Management Specialist</h4>
+            <h4 style="color: var(--forest-green); margin-top: 8px;">APWMS — Accredited Practising Weight Management Specialist</h4>
             <p><strong>Post-Nominal:</strong> DIP(WEIGHTMGT)</p>
             <p style="margin-top: 10px;">Available to graduates holding the minimum AQF Level 5 11133NAT Diploma of Weight Management who maintain active ABN or business registration, professional insurance, and compliance requirements.</p>
           </div>
@@ -122,6 +466,7 @@
         <div class="section-header">
           <span class="subheading">Authorised Practice</span>
           <h2>Client Scope of Practice</h2>
+          <p>Practitioners must work only with client groups and risk levels aligned to their qualification level and competence. All high-risk clients require documented medical clearance and ongoing co-management with treating practitioners.</p>
         </div>
 
         <div style="overflow-x: auto;">
@@ -171,13 +516,13 @@
             </tbody>
           </table>
         </div>
-        <p style="font-size: 0.9rem; color: var(--text-muted);"><em>Transitional Provision: Certificate IV graduates trained under 10859NAT may continue practising within the earlier scope.</em></p>
+        <p style="font-size: 0.9rem; color: #666; margin-top: 16px;"><em>Transitional Provision: Certificate IV graduates trained under 10859NAT may continue practising within the earlier scope.</em></p>
       </section>
 
       <!-- Within Scope vs Outside Scope -->
       <section class="section">
         <div class="grid-2">
-          
+
           <!-- Within Scope -->
           <div class="card">
             <span class="subheading">Within Scope</span>
@@ -193,15 +538,17 @@
             <p style="margin-bottom: 14px;"><strong>Diploma Graduates (APWMS) may additionally:</strong></p>
             <ul class="check-list">
               <li>Conduct specialist assessments and interventions for moderate-to-high risk clients aged 13+ (including adolescents and geriatric clients) with medical clearance where required.</li>
-              <li>Develop complex, tailored nutrition, physical activity, and lifestyle strategies.</li>
+              <li>Develop complex, tailored nutrition, physical activity, and lifestyle strategies considering nutritional, lifestyle, and cultural factors.</li>
+              <li>Work directly with adolescents, integrating developmental and psychosocial considerations.</li>
               <li>Lead multidisciplinary case coordination and formally collaborate with medical and allied health teams.</li>
+              <li>Monitor and adapt programs for clients with complex conditions under co-management.</li>
             </ul>
           </div>
 
           <!-- Outside Scope -->
           <div class="card">
             <span class="subheading" style="color: #611B2A;">Outside Scope</span>
-            <h4 style="margin-top: 8px;">Exclusions &amp; Referral Pathways</h4>
+            <h4 style="margin-top: 8px;">Exclusions &amp; Mandatory Referral</h4>
             <p style="margin-bottom: 14px;"><strong>Practitioners must NOT:</strong></p>
             <ul class="exclusion-list" style="margin-bottom: 24px;">
               <li>Diagnose medical conditions or perform medical tests.</li>
@@ -212,7 +559,7 @@
             </ul>
 
             <h3 style="margin-bottom: 10px;">Mandatory Referral Pathways</h3>
-            <p style="margin-bottom: 12px;">Where clinical oversight, diagnosis, or therapeutic intervention is required, practitioners refer and collaborate with:</p>
+            <p style="margin-bottom: 12px;"><strong>Where clinical oversight, diagnosis, or therapeutic intervention is required, practitioners refer and collaborate with:</strong></p>
             <div class="chips-container">
               <div class="chip">Medical Practitioners</div>
               <div class="chip">Dietitians</div>
@@ -229,10 +576,10 @@
       <!-- Health Screening & High-Risk Conditions -->
       <section class="section">
         <div class="card">
-          <span class="subheading">Consumer Safety</span>
+          <span class="subheading">Consumer Safety &amp; Risk Management</span>
           <h2 style="margin: 8px 0 16px 0;">Health Screening &amp; High-Risk Referral Protocols</h2>
-          <p style="margin-bottom: 20px;">All clients must complete a documented health screening prior to service delivery. Clients presenting with high-risk health conditions require written medical clearance from a treating practitioner before commencing services, alongside documented multidisciplinary co-management:</p>
-          
+          <p style="margin-bottom: 20px;"><strong>All clients must complete a documented health screening prior to service delivery.</strong> Clients presenting with high-risk health conditions require written medical clearance from a treating practitioner before commencing services, alongside documented multidisciplinary co-management:</p>
+
           <div class="grid-3">
             <div>
               <h3>Cardiovascular</h3>
@@ -240,7 +587,7 @@
             </div>
             <div>
               <h3>Metabolic &amp; Endocrine</h3>
-              <p style="font-size: 0.92rem; margin-top: 6px;">Type 1 or Type 2 diabetes, obesity (BMI &ge; 30 kg/m&sup2;), thyroid disease, metabolic syndrome, liver disease.</p>
+              <p style="font-size: 0.92rem; margin-top: 6px;">Type 1 or Type 2 diabetes, obesity (BMI ≥ 30 kg/m²), thyroid disease, metabolic syndrome, liver disease.</p>
             </div>
             <div>
               <h3>Respiratory &amp; Neurological</h3>
@@ -251,12 +598,12 @@
               <p style="font-size: 0.92rem; margin-top: 6px;">Chronic kidney disease, gall bladder disorders or stones, gastrointestinal disorders, malabsorption syndromes, coeliac disease.</p>
             </div>
             <div>
-              <h3>Cancer &amp; Immune</h3>
+              <h3>Cancer &amp; Immunocompromised</h3>
               <p style="font-size: 0.92rem; margin-top: 6px;">Active cancer, chemotherapy, radiation therapy, organ or stem cell transplant, immunosuppressive therapy, HIV infection.</p>
             </div>
             <div>
               <h3>Mental Health &amp; Other</h3>
-              <p style="font-size: 0.92rem; margin-top: 6px;">Clinical depression, diagnosed eating disorder (or history thereof), pregnancy/breastfeeding, recent major surgery (&lt;3 months), gout, or medically prescribed diets.</p>
+              <p style="font-size: 0.92rem; margin-top: 6px;">Clinical depression, diagnosed eating disorder (or history thereof), pregnancy/breastfeeding, recent major surgery (&lt;3 months), gout, food allergies, medically prescribed diets.</p>
             </div>
           </div>
         </div>
@@ -278,17 +625,33 @@
           </div>
 
           <div class="card">
-            <span class="subheading">Appendix 1 • Entry Pathway</span>
+            <span class="subheading">Entry Pathway • Appendix 1</span>
             <h4 style="margin-top: 8px;">Weight Management Program Assistant Skillset</h4>
-            <p style="margin-bottom: 14px;">Provides targeted entry-level skills in educational resource development to support qualified practitioners (credit pathway toward 11407NAT Certificate IV in Weight Management):</p>
+            <p style="margin-bottom: 14px;">Provides entry-level skills in educational resource development to support qualified practitioners (credit pathway toward 11407NAT Certificate IV in Weight Management):</p>
             <ul class="check-list" style="margin-bottom: 16px;">
               <li>May develop and adapt educational tools and resources under the guidance of a qualified practitioner.</li>
               <li>May support community-based and workplace healthy lifestyle education programs.</li>
+              <li>May assist in the promotion of healthy lifestyle information and resources.</li>
             </ul>
             <ul class="exclusion-list">
               <li>May <strong>not</strong> conduct independent client consultations, develop personalised client programs, or use the title of Weight Management Practitioner.</li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <!-- Accountability & Compliance -->
+      <section class="section">
+        <div class="card" style="border-left: 5px solid var(--burgundy);">
+          <span class="subheading" style="color: var(--burgundy);">Accountability &amp; Governance</span>
+          <h3 style="margin-top: 8px;">Compliance &amp; Disciplinary Framework</h3>
+          <p style="margin-bottom: 16px;">Practitioners must maintain compliance with this Scope of Practice and all relevant legislation. Breaches may result in:</p>
+          <ul class="check-list" style="margin-bottom: 20px;">
+            <li>Disciplinary action under organisational procedures.</li>
+            <li>Removal from the professional register.</li>
+            <li>Referral to relevant legal or regulatory authorities.</li>
+          </ul>
+          <p style="margin-bottom: 12px;"><strong>Continuing Professional Development (CPD)</strong> is mandatory to maintain and advance skills through competency development, professional experience, and evidence-based practice currency. Additional study or certification in related areas is external to this Scope of Practice.</p>
         </div>
       </section>
 
@@ -317,6 +680,22 @@
       © 2026 Wellness Industry Quality &amp; Standards Collective. All rights reserved.
     </div>
   </footer>
+
+  <!-- ADAPTIVE LOGO & SCROLL HANDLER -->
+  <script>
+    const header = document.querySelector('header');
+    const navLogo = document.querySelector('.logoimg');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        header.classList.add('scrolled');
+        navLogo.src = 'images/wiqs-black.png';
+      } else {
+        header.classList.remove('scrolled');
+        navLogo.src = 'images/wiqs-white.png';
+      }
+    });
+  </script>
 
 </body>
 </html>
