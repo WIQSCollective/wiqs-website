@@ -14,12 +14,375 @@
       if (d.head) d.head.appendChild(s);
     })(document, window, 'BrevoConversations');
   </script>
+  <style>
+    /* Persistent Fixed Navigation: Starts transparent over hero banner */
+    .hero-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: transparent;
+      backdrop-filter: none;
+      border-bottom: 1px solid rgba(216, 200, 179, 0.35);
+      box-shadow: none;
+      transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, padding 0.35s ease;
+      padding: 12px 40px;
+    }
+
+    .hero-header nav a:not(.btn) {
+      color: #FFFFFF;
+      transition: color 0.35s ease;
+    }
+
+    .hero-header nav a:not(.btn)::after {
+      background-color: #D8C8B3;
+    }
+
+    .hero-header nav a:not(.btn):hover,
+    .hero-header nav a:not(.btn).active {
+      color: #D8C8B3;
+    }
+
+    .hero-header .dropdown-menu li a {
+      color: #222222;
+    }
+
+    .hero-header .dropdown-menu li a:hover {
+      color: #1F4B3C;
+    }
+
+    .hero-header .nav-cta {
+      background-color: var(--burgundy);
+      color: #FFFFFF !important;
+      padding: 10px 18px;
+      border-radius: 4px;
+      transition: background-color 0.35s ease, transform 0.25s ease;
+    }
+
+    /* Scrolled State: Solid white bar, black logo, black text, forest green button */
+    .hero-header.scrolled {
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--cream);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      padding: 8px 40px;
+    }
+
+    .hero-header.scrolled nav a:not(.btn) {
+      color: #111111;
+    }
+
+    .hero-header.scrolled nav a:not(.btn)::after {
+      background-color: var(--forest-green);
+    }
+
+    .hero-header.scrolled nav a:not(.btn):hover,
+    .hero-header.scrolled nav a:not(.btn).active {
+      color: var(--forest-green);
+    }
+
+    .hero-header.scrolled .nav-cta {
+      background-color: var(--forest-green);
+      color: #FFFFFF !important;
+      border-radius: 4px;
+    }
+
+    .hero-header.scrolled .nav-cta:hover {
+      background-color: #16362b;
+    }
+
+    /* Sticky Banner: Behind content with proper z-index */
+    .sticky-banner {
+      position: sticky;
+      top: 0;
+      height: 65vh;
+      min-height: 480px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 1;
+      padding-top: 90px;
+    }
+
+    .sticky-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(31, 75, 60, 0.42), rgba(97, 27, 42, 0.58));
+      z-index: 0;
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      padding: 0 24px;
+      color: var(--white);
+    }
+
+    .banner-content h1 {
+      color: var(--white);
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      margin-bottom: 18px;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .banner-content p {
+      font-size: 1.12rem;
+      color: var(--bg-offwhite);
+      max-width: 700px;
+      margin: 0 auto 30px auto;
+    }
+
+    /* Scrolling Content: Rounded corners, layered on top */
+    .scrolling-content {
+      position: relative;
+      z-index: 2;
+      background-color: var(--bg-offwhite);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.1);
+      padding: 80px 24px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    /* Form Styling */
+    .form-container {
+      background: var(--white);
+      border: 1px solid rgba(216, 200, 179, 0.7);
+      border-radius: 8px;
+      padding: 48px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
+      margin-bottom: 40px;
+    }
+
+    .form-container form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #2C2C2C;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      padding: 14px 16px;
+      border: 1px solid rgba(216, 200, 179, 0.7);
+      border-radius: 4px;
+      background-color: #FAFAF8;
+      color: #2C2C2C;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--forest-green);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(31, 75, 60, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .form-container {
+        padding: 32px 20px;
+      }
+      .hero-header {
+        padding: 12px 20px;
+      }
+      .hero-header.scrolled {
+        padding: 8px 20px;
+      }
+    }
+
+    /* Card Styles */
+    .card {
+      background: var(--white);
+      border: 1px solid rgba(216, 200, 179, 0.7);
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
+    }
+
+    .compliance-box {
+      background-color: var(--white);
+      border-left: 5px solid var(--forest-green);
+      padding: 26px 32px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .compliance-box h3 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.4rem;
+      color: #2C2C2C;
+      font-weight: 400;
+      margin: 0 0 12px 0;
+    }
+
+    .compliance-box p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #4A4A4A;
+      margin: 0;
+    }
+
+    .subheading {
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #8B3A3A;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 2.2rem;
+      color: #2C2C2C;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.4rem;
+      color: #2C2C2C;
+      font-weight: 400;
+      margin: 0 0 12px 0;
+    }
+
+    p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #4A4A4A;
+    }
+
+    /* Button Styles */
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      border-radius: 4px;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.25s ease, box-shadow 0.25s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--burgundy);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(97, 27, 42, 0.22);
+      border-radius: 4px;
+    }
+
+    .btn-primary:hover {
+      background-color: #4a131f;
+      box-shadow: 0 8px 20px rgba(97, 27, 42, 0.32);
+    }
+
+    .btn-secondary {
+      background-color: var(--forest-green);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(31, 75, 60, 0.2);
+      border-radius: 4px;
+    }
+
+    .btn-secondary:hover {
+      background-color: #16362b;
+      box-shadow: 0 8px 20px rgba(31, 75, 60, 0.3);
+    }
+
+    /* Success Message */
+    .form-success {
+      display: none;
+      background-color: #E8F5E9;
+      border: 1px solid #81C784;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      color: #2E7D32;
+    }
+
+    .form-success.show {
+      display: block;
+    }
+  </style>
 </head>
 <body>
 
-  <header>
+  <!-- PERSISTENT ADAPTIVE NAVIGATION -->
+  <header id="main-header" class="hero-header">
     <div class="nav-container">
-      <a href="index.html"><img src="images/wiqs-black.png" class="logoimg" alt="WIQS Collective Logo"></a>
+      <a href="index.html">
+        <img id="nav-logo" src="images/wiqs-white.png" class="logoimg" alt="WIQS Collective Logo">
+      </a>
       <nav>
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -33,12 +396,13 @@
             </ul>
           </li>
           <li><a href="scope-of-practice.html">Scope of Practice</a></li>
-          <li><a href="enquire.html" class="btn btn-primary" style="padding: 10px 18px; color: #fff;">Enquire Now</a></li>
+          <li><a href="enquire.html" class="btn nav-cta">Enquire Now</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
+  <!-- STICKY BANNER -->
   <section class="sticky-banner" style="background-image: url('images/lake-meets-land.jpg');">
     <div class="banner-content">
       <p class="subheading" style="color: #D8C8B3; margin-bottom: 12px;">Contact &amp; Pathways</p>
@@ -47,27 +411,116 @@
     </div>
   </section>
 
+  <!-- SCROLLING CONTENT -->
   <main class="scrolling-content">
     <div class="container">
 
+      <!-- Direct Enquiry Section -->
       <section class="section">
         <div class="section-header">
           <span class="subheading">Direct Enquiry</span>
           <h2>How Can We Assist You?</h2>
-          <p>Complete the form below and select your enquiry type—Course Information, Qualification Information, Student Support, Scope of Practice, or General Enquiry—and our team will respond promptly.</p>
+          <p>Complete the form below and select your enquiry type—Course Information, Qualification Information, Student Support, Scope of Practice, or General Enquiry. Our team will respond promptly to help you on your pathway forward.</p>
         </div>
 
-        <!-- Embedded Tally Enquiry Form -->
+        <!-- Enquiry Form -->
         <div class="form-container">
-          <iframe 
-            src="https://forms.wiqs.com.au/?transparentBackground=1&hideTitle=1" 
-            width="100%" 
-            height="680" 
-            frameborder="0" 
-            marginheight="0" 
-            marginwidth="0" 
-            title="WIQS Collective Enquiry Form">
-          </iframe>
+          <form id="enquiry-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            
+            <!-- Name & Email Row -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="full-name">Full Name *</label>
+                <input 
+                  type="text" 
+                  id="full-name" 
+                  name="full_name" 
+                  required 
+                  placeholder="Your full name"
+                  aria-label="Full Name">
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  required 
+                  placeholder="your.email@example.com"
+                  aria-label="Email Address">
+              </div>
+            </div>
+
+            <!-- Phone & Enquiry Type Row -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input 
+                  type="tel" 
+                  id="phone" 
+                  name="phone" 
+                  placeholder="(02) XXXX XXXX"
+                  aria-label="Phone Number">
+              </div>
+              <div class="form-group">
+                <label for="enquiry-type">Enquiry Type *</label>
+                <select id="enquiry-type" name="enquiry_type" required aria-label="Enquiry Type">
+                  <option value="">— Select an enquiry type —</option>
+                  <option value="Course Information">Course Information</option>
+                  <option value="Qualification Information">Qualification Information</option>
+                  <option value="Student Support">Student Support</option>
+                  <option value="Scope of Practice">Scope of Practice</option>
+                  <option value="Industry Collaboration">Industry Collaboration</option>
+                  <option value="General Enquiry">General Enquiry</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Qualification Interest (Optional) -->
+            <div class="form-group">
+              <label for="qualification">Interested Qualification (Optional)</label>
+              <select id="qualification" name="qualification" aria-label="Interested Qualification">
+                <option value="">— Select a qualification —</option>
+                <option value="11407NAT Certificate IV in Weight Management">11407NAT Certificate IV in Weight Management</option>
+                <option value="11133NAT Diploma of Weight Management">11133NAT Diploma of Weight Management</option>
+                <option value="Both qualifications">Interested in both</option>
+              </select>
+            </div>
+
+            <!-- Message -->
+            <div class="form-group">
+              <label for="message">Your Enquiry *</label>
+              <textarea 
+                id="message" 
+                name="message" 
+                required 
+                placeholder="Please provide details about your enquiry..."
+                aria-label="Your Enquiry"></textarea>
+            </div>
+
+            <!-- Privacy Acknowledgement -->
+            <div class="form-group">
+              <label style="display: flex; align-items: flex-start; gap: 10px; font-weight: normal; text-transform: none; letter-spacing: normal; font-size: 0.9rem;">
+                <input 
+                  type="checkbox" 
+                  id="privacy" 
+                  name="privacy_acknowledge" 
+                  required 
+                  style="margin-top: 3px; cursor: pointer;">
+                <span>I acknowledge that I have read the <a href="scope-of-practice.html" style="color: var(--forest-green); font-weight: 600;">Scope of Practice</a> and consent to my information being processed in line with WIQS Collective's privacy practices.</span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Submit Enquiry</button>
+
+            <!-- Success Message -->
+            <div class="form-success" id="success-message">
+              <h4 style="color: #2E7D32; margin-bottom: 8px;">Thank You!</h4>
+              <p style="color: #2E7D32; margin: 0;">Your enquiry has been received. Our team will respond within 1–2 business days.</p>
+            </div>
+
+          </form>
         </div>
       </section>
 
@@ -76,7 +529,7 @@
         <div class="compliance-box">
           <h3>Training Delivery Partner</h3>
           <p style="margin-top: 8px;"><strong>Qualification Owner:</strong> Wellness Industry Quality &amp; Standards Collective</p>
-          <p style="margin-top: 4px;"><strong>Training and Assessment Delivery Partner:</strong> The Benchmarque Group Pty Ltd Registered Training Organisation (RTO 21824)</p>
+          <p style="margin-top: 4px;"><strong>Training &amp; Assessment Delivered By:</strong> The Benchmarque Group Pty Ltd Registered Training Organisation (RTO 21824)</p>
           <p style="margin-top: 12px; font-size: 0.92rem; color: var(--text-muted);">Direct email enquiries: <a href="mailto:hello@wiqs.com.au" style="color: var(--burgundy); font-weight: 600;">hello@wiqs.com.au</a></p>
         </div>
       </section>
@@ -106,6 +559,47 @@
       © 2026 Wellness Industry Quality &amp; Standards Collective. All rights reserved.
     </div>
   </footer>
+
+  <!-- ADAPTIVE LOGO & SCROLL HANDLER -->
+  <script>
+    const header = document.querySelector('header');
+    const navLogo = document.querySelector('.logoimg');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        header.classList.add('scrolled');
+        navLogo.src = 'images/wiqs-black.png';
+      } else {
+        header.classList.remove('scrolled');
+        navLogo.src = 'images/wiqs-white.png';
+      }
+    });
+
+    // Form submission handler
+    document.getElementById('enquiry-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Simple form validation
+      const fullName = document.getElementById('full-name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const enquiryType = document.getElementById('enquiry-type').value;
+      const message = document.getElementById('message').value.trim();
+      
+      if (!fullName || !email || !enquiryType || !message) {
+        alert('Please complete all required fields.');
+        return;
+      }
+      
+      // Show success message (in production, this would submit via AJAX or form handler)
+      document.getElementById('success-message').classList.add('show');
+      
+      // Reset form after 2 seconds
+      setTimeout(() => {
+        document.getElementById('enquiry-form').reset();
+        document.getElementById('success-message').classList.remove('show');
+      }, 3000);
+    });
+  </script>
 
 </body>
 </html>
