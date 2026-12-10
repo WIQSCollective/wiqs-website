@@ -92,6 +92,44 @@
       background-color: #16362b;
     }
 
+    /* Mobile Hamburger Button */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 20px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1002;
+    }
+
+    .menu-toggle span {
+      width: 100%;
+      height: 2.5px;
+      background-color: #FFFFFF;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    .hero-header.scrolled .menu-toggle span,
+    .menu-toggle.open span {
+      background-color: #111111;
+    }
+
+    .menu-toggle.open span:nth-child(1) {
+      transform: translateY(8.75px) rotate(45deg);
+    }
+    .menu-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.open span:nth-child(3) {
+      transform: translateY(-8.75px) rotate(-45deg);
+    }
+
     /* Sticky Banner: Behind content with proper z-index */
     .sticky-banner {
       position: sticky;
@@ -105,7 +143,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      z-index: -1;
+      z-index: 1;
       padding-top: 90px;
     }
 
@@ -265,10 +303,93 @@
       line-height: 1.75;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
       .hero-header { padding: 12px 20px; }
       .hero-header.scrolled { padding: 8px 20px; }
-      .sticky-banner { padding-top: 90px; }
+      .sticky-banner {
+        padding-top: 110px;
+        height: auto;
+        min-height: 60vh;
+        padding-bottom: 50px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .hero-header nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 340px;
+        height: 100vh;
+        background-color: #FFFFFF;
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.15);
+        padding: 90px 28px 32px;
+        transition: right 0.35s ease;
+        z-index: 1001;
+        overflow-y: auto;
+      }
+
+      .hero-header nav.nav-open {
+        right: 0;
+      }
+
+      .hero-header nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .hero-header nav ul li {
+        width: 100%;
+      }
+
+      .hero-header nav a:not(.btn) {
+        color: #111111 !important;
+        font-size: 1.05rem;
+        display: block;
+        padding: 6px 0;
+      }
+
+      .hero-header nav a:not(.btn):hover,
+      .hero-header nav a:not(.btn).active {
+        color: var(--forest-green) !important;
+      }
+
+      .hero-header .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        background: #F8F7F4;
+        border-radius: 8px;
+        padding: 8px 14px;
+        margin-top: 6px;
+        display: none;
+      }
+
+      .hero-header .dropdown.open .dropdown-menu {
+        display: block;
+      }
+
+      .hero-header .dropdown-menu li a {
+        font-size: 0.92rem !important;
+        padding: 8px 0;
+      }
+
+      .hero-header .nav-cta {
+        display: inline-block;
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
+      }
+    }
+
+    @media (max-width: 768px) {
       .footer-grid { grid-template-columns: 1fr; gap: 30px; }
     }
   </style>
@@ -281,13 +402,21 @@
       <a href="index.html">
         <img id="nav-logo" src="images/wiqs-white.png" class="logoimg" alt="WIQS Collective Logo">
       </a>
-      <nav>
+
+      <!-- HAMBURGER BUTTON -->
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="main-nav">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="leadership.html">Leadership</a></li>
           <li class="dropdown">
-            <a href="courses.html">Courses ▾</a>
+            <a href="courses.html" class="dropdown-toggle">Courses ▾</a>
             <ul class="dropdown-menu">
               <li><a href="cert-iv.html">11407NAT Certificate IV in Weight Management</a></li>
               <li><a href="diploma.html">11133NAT Diploma of Weight Management</a></li>
@@ -301,7 +430,7 @@
   </header>
 
   <!-- STICKY BANNER -->
-  <section class="sticky-banner" style="background-image: url('images/lake-meets-land.jpg');">
+  <section id="hero-banner" class="sticky-banner" style="background-image: url('images/lake-meets-land.jpg');">
     <div class="banner-content">
       <p class="subheading" style="color: #D8C8B3; margin-bottom: 12px;">Course Enquiry</p>
       <h1>Enquire Now</h1>
@@ -370,10 +499,15 @@
     </div>
   </footer>
 
-  <!-- ADAPTIVE LOGO & SCROLL HANDLER -->
+  <!-- ADAPTIVE LOGO, MOBILE NAV & HERO SPACING HANDLER -->
   <script>
-    const header = document.querySelector('header');
-    const navLogo = document.querySelector('.logoimg');
+    const header = document.getElementById('main-header');
+    const navLogo = document.getElementById('nav-logo');
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const dropdownToggle = document.querySelector('.dropdown-toggle');
+    const dropdownParent = document.querySelector('.dropdown');
+    const heroBanner = document.getElementById('hero-banner');
     
     window.addEventListener('scroll', () => {
       if (window.scrollY > 500) {
@@ -384,6 +518,34 @@
         navLogo.src = 'images/wiqs-white.png';
       }
     });
+
+    function adjustHeroSpacing() {
+      if (header && heroBanner) {
+        const headerHeight = header.offsetHeight;
+        heroBanner.style.paddingTop = (headerHeight + 24) + 'px';
+      }
+    }
+
+    window.addEventListener('load', adjustHeroSpacing);
+    window.addEventListener('resize', adjustHeroSpacing);
+    adjustHeroSpacing();
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('nav-open');
+        menuToggle.classList.toggle('open', isOpen);
+        menuToggle.setAttribute('aria-expanded', isOpen);
+      });
+    }
+
+    if (dropdownToggle && dropdownParent) {
+      dropdownToggle.addEventListener('click', (e) => {
+        if (window.innerWidth <= 900) {
+          e.preventDefault();
+          dropdownParent.classList.toggle('open');
+        }
+      });
+    }
   </script>
 
 </body>
